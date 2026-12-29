@@ -80,7 +80,7 @@ sqlite3 data/state/cyberverify.db ".backup 'cyberverify-backup.db'"
 ```
 
 To restore, stop the server, delete `cyberverify.db`, `cyberverify.db-wal` and `cyberverify.db-shm` in the state folder,
-copy the backup there as `cyberverify.db` and start again. Reviews can also be exported as text with
+copy the backup there as `cyberverify.db` and start again. These steps were tried once on a local install. Reviews can also be exported as text with
 `python -m cyberverify benchmark export-reviews`.
 
 ## Upgrade
