@@ -2,7 +2,8 @@
 
 Claims are written in two plain-text source files that quote the evidence. This module finds
 each quote in the pinned corpus, fills in passage IDs and URLs, and assigns whole topic groups
-to `dev` or `test`, so related claims never sit on both sides of the split.
+to `dev` or `test`, so related claims never sit on both sides of the split. A third split,
+`challenge`, holds claims in everyday wording that were written before looking at the corpus.
 
 Every label was proposed by an AI model. `label_origin` and `human_verified` say so in every
 record, and human reviews are kept in a separate file (see `reviews.py`).
@@ -19,7 +20,8 @@ from .. import config as c
 
 CLAIMS_PATH = c.BENCHMARK_DIR / "claims.jsonl"
 SOURCE_DIR = c.BENCHMARK_DIR / "source"
-LABEL_CODES = {"S": c.SUPPORTS, "R": c.REFUTES}
+LABEL_CODES = {"S": c.SUPPORTS, "R": c.REFUTES, "N": c.NEI}
+SPLITS = ("dev", "test", "challenge")
 DEV_FRACTION = 0.4
 
 
@@ -71,28 +73,33 @@ def compile_benchmark(corpus: list[dict], source_dir: Path = SOURCE_DIR) -> list
         passages_by_doc.setdefault(p["doc_id"], []).append(p)
     records, problems = [], []
 
-    for code, group, kind, claim, doc_id, quote, rationale in _rows(source_dir / "claims_with_evidence.txt", 7):
-        flat_quote = " ".join(quote.split())
-        hits = [p for p in passages_by_doc.get(doc_id, []) if flat_quote in " ".join(p["text"].split())]
-        if not hits:
-            problems.append(f"quote not found in {doc_id}: {quote[:80]!r}")
-            continue
+    def add(code: str, group: str, kind: str, claim: str, doc_id: str, quote: str, rationale: str) -> None:
+        evidence = []
+        if code != "N":
+            wanted = " ".join(quote.split())
+            hits = [p for p in passages_by_doc.get(doc_id, []) if wanted in " ".join(p["text"].split())]
+            if not hits:
+                problems.append(f"quote not found in {doc_id}: {quote[:80]!r}")
+            evidence = [{"passage_id": p["id"], "quote": wanted, "url": p["url"]} for p in hits]
         records.append(
-            {
-                "claim": claim, "label": LABEL_CODES[code], "group": group, "kind": kind,
-                "evidence": [{"passage_id": p["id"], "quote": flat_quote, "url": p["url"]} for p in hits],
-                "rationale": rationale,
-            }
+            {"claim": claim, "label": LABEL_CODES[code], "group": group, "kind": kind, "evidence": evidence, "rationale": rationale}
         )
+
+    for code, group, kind, claim, doc_id, quote, rationale in _rows(source_dir / "claims_with_evidence.txt", 7):
+        add(code, group, kind, claim, doc_id, quote, rationale)
     for group, kind, claim, rationale in _rows(source_dir / "claims_not_enough_info.txt", 4):
-        records.append({"claim": claim, "label": c.NEI, "group": group, "kind": kind, "evidence": [], "rationale": rationale})
+        add("N", group, kind, claim, "", "", rationale)
+    main = len(records)
+    if (source_dir / "challenge.txt").exists():
+        for code, claim, doc_id, quote, rationale in _rows(source_dir / "challenge.txt", 5):
+            add(code, "challenge", "everyday", claim, doc_id, quote, rationale)
 
     repeated = [text for text, n in Counter(r["claim"].lower() for r in records).items() if n > 1]
     problems.extend(f"duplicate claim: {text!r}" for text in repeated)
     if problems:
         raise BenchmarkError("\n".join(problems))
 
-    splits = assign_splits(records)
+    splits = assign_splits(records[:main]) | {"challenge": "challenge"}
     return [
         {
             "id": f"CV-{number:04d}", **r, "split": splits[r["group"]],
@@ -114,5 +121,5 @@ def load(split: str | None = None, path: Path = CLAIMS_PATH) -> list[dict]:
 def summary(records: list[dict]) -> dict:
     return {
         split: dict(Counter(r["label"] for r in records if r["split"] == split)) | {"total": sum(r["split"] == split for r in records)}
-        for split in ("dev", "test")
+        for split in SPLITS
     }

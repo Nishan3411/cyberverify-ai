@@ -1,0 +1,48 @@
+# LABEL ~ claim ~ document ~ exact quote ~ rationale      (document and quote are "-" for N = NOT_ENOUGH_INFO)
+# Everyday wording: every claim was written BEFORE looking at the corpus, then labelled by reading what the corpus says.
+# Labels by an AI model (Claude). NOT independently verified by a person.
+N ~ Incognito mode makes you anonymous online. ~ - ~ - ~ Private browsing is not covered.
+N ~ Macs can't get viruses. ~ - ~ - ~ No passage discusses macOS malware.
+R ~ A padlock icon in the browser means the site is safe. ~ gsa-https:index ~ HTTPS only guarantees the integrity of the connection between two systems, not the systems themselves. ~ The padlock only shows that the connection uses HTTPS.
+R ~ If a website hashes its passwords, a database breach is harmless. ~ nist-800-63b:passwords ~ Offline attacks are possible when the attacker obtains one or more hashed passwords through a database breach. ~ Hashes can be attacked offline.
+R ~ Password managers are a bad idea. ~ nist-800-53:ia-5 ~ A password manager is a solution to this problem ~ They are recommended, with a noted risk.
+R ~ Adding a salt makes MD5 safe for passwords. ~ cwe:759 ~ the use of a good salt with a hash does not sufficiently increase the workload for a targeted attack against an individual hash ~ A salt does not fix a fast hash.
+R ~ Encrypting passwords is better than hashing them. ~ owasp:Password_Storage_Cheat_Sheet ~ rather than encrypted or stored in plaintext ~ Hashing is preferred over encryption.
+R ~ Base64 is a form of encryption. ~ owasp:Security_Terminology_Cheat_Sheet ~ Base64 does not provide confidentiality. ~ Base64 is an encoding.
+R ~ Open source software is insecure because attackers can read the code. ~ nist-800-53:cm-10 ~ the major advantage of open-source software is that it provides organizations with the ability to examine the source code ~ Readable code is named as a security advantage.
+R ~ Traffic inside the internal network does not need encryption. ~ owasp:Zero_Trust_Architecture_Cheat_Sheet ~ All communication between systems must be encrypted ~ Internal traffic is included.
+R ~ ORMs make SQL injection impossible. ~ owasp:SQL_Injection_Prevention_Cheat_Sheet ~ which may suffer from the same injection problems (HQL Injection) ~ ORM query languages can be injectable.
+R ~ React applications cannot have XSS. ~ owasp:Cross_Site_Scripting_Prevention_Cheat_Sheet ~ developers need to know that problems can occur if frameworks are used insecurely ~ React is named as an example.
+R ~ Docker containers are isolated just as strongly as virtual machines. ~ owasp:Docker_Security_Cheat_Sheet ~ Standard Linux containers share the host kernel, so a kernel vulnerability or container escape can expose the host ~ Containers have a weaker boundary.
+R ~ JWTs are encrypted, so secrets can be stored in the payload. ~ owasp:JSON_Web_Token_Cheat_Sheet ~ The payload is only base64url encoded, not encrypted, so anyone who obtains the token can read every claim. ~ Signed JWTs are readable.
+R ~ POST requests are safe from CSRF. ~ cwe:1275 ~ a website may create a cross-domain POST HTTP request to another website, and the browser automatically adds cookies to this request ~ POST can be forged.
+R ~ A web application firewall is enough to protect a vulnerable app. ~ owasp:Cross_Site_Scripting_Prevention_Cheat_Sheet ~ they cannot reliably prevent all XSS attacks or fix vulnerable application code ~ A WAF is only an extra layer.
+N ~ Quantum computers will make AES-256 useless. ~ - ~ - ~ AES-256 is preferred for quantum margin, which leans against the claim but does not state it.
+R ~ Using random UUIDs prevents IDOR. ~ owasp:Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet ~ use complex identifiers as a defense-in-depth measure, but remember that access control is crucial even with these identifiers ~ Access control is still needed.
+S ~ Cookies marked Secure are only sent over HTTPS. ~ owasp:Session_Management_Cheat_Sheet ~ The Secure cookie attribute instructs web browsers to only send the cookie through an encrypted HTTPS (SSL/TLS) connection. ~ Same behaviour.
+S ~ Limiting login attempts helps against brute-force attacks. ~ nist-800-63b:passwords ~ can be mitigated by limiting the permitted login attempt rate ~ Same mitigation.
+N ~ Writing code in Rust eliminates all security bugs. ~ - ~ - ~ Rust is not evaluated.
+R ~ Kubernetes encrypts secrets by default. ~ owasp:Kubernetes_Security_Cheat_Sheet ~ the API server stores resources without at-rest encryption by default ~ Not encrypted by default.
+R ~ Blocking paste in password fields improves security. ~ cwe:262 ~ this might encourage users to choose less-secure passwords that are easier to type ~ It can make security worse.
+N ~ One penetration test per year is sufficient. ~ - ~ - ~ No passage says whether yearly testing is enough.
+R ~ Logging full request bodies is best for security. ~ owasp:Webhook_Security_Cheat_Sheet ~ Do not log full request bodies (they often contain personal data) ~ Explicitly discouraged.
+R ~ The HTTP/2 specification requires encryption. ~ gsa-https:faq ~ HTTP/2 does not require the use of encryption in its formal spec ~ Direct contradiction.
+R ~ Private repositories are a safe place to keep secrets. ~ owasp:CI_CD_Security_Cheat_Sheet ~ Secrets should never be hardcoded in code repositories or CI/CD configuration files. ~ Applies to all repositories.
+N ~ Small companies do not get attacked. ~ - ~ - ~ Company size is not discussed.
+S ~ Default passwords should be changed before a system goes live. ~ cwe:1393 ~ Force the administrator to change the credential upon installation. ~ Same requirement.
+R ~ Storing session tokens in localStorage is fine. ~ owasp:Session_Management_Cheat_Sheet ~ Do not store authentication tokens, session IDs, JWTs, refresh tokens, or any credential in localStorage or sessionStorage. ~ Direct contradiction.
+S ~ Calling eval() on user input is dangerous. ~ owasp:Nodejs_Security_Cheat_Sheet ~ Combined with user input, this behavior inherently leads to remote code execution vulnerability. ~ Same risk.
+R ~ TLS 1.2 is no longer secure. ~ owasp:Transport_Layer_Security_Cheat_Sheet ~ may support TLS 1.2 for compatibility ~ TLS 1.2 is still permitted.
+S ~ Users should be able to paste passwords from a password manager. ~ owasp:Authentication_Cheat_Sheet ~ Allow users to paste into the username, password, and MFA fields. ~ Same recommendation.
+R ~ Error pages should show the stack trace so users can report bugs. ~ owasp:Error_Handling_Cheat_Sheet ~ Error messages help attackers when they expose stack traces ~ Stack traces help attackers.
+N ~ Phishing emails always contain spelling mistakes. ~ - ~ - ~ The look of phishing emails is not described.
+N ~ Fingerprint login is always more secure than a password. ~ - ~ - ~ The two are not ranked against each other.
+S ~ Antivirus software can help against known malware. ~ cwe:508 ~ Antivirus software can help mitigate known malicious code. ~ Same statement.
+R ~ Hiding things is a good enough security measure on its own. ~ cwe:1295 ~ While "security by obscurity" alone is insufficient, it can help as a part of "Defense-in-depth". ~ Obscurity alone is insufficient.
+S ~ Encrypting a laptop's whole disk is recommended. ~ owasp:Zero_Trust_Architecture_Cheat_Sheet ~ Full disk encryption: Encrypt all data on the device ~ Listed as a required device protection.
+S ~ Access to a system should follow what someone needs for their job. ~ owasp:Secure_Product_Design_Cheat_Sheet ~ users should only be given the minimum amount of access necessary to perform their job ~ Least privilege.
+S ~ Never trust data just because it comes from inside your own network. ~ owasp:Zero_Trust_Architecture_Cheat_Sheet ~ you don't trust anyone or anything by default, even if they're inside your network ~ Same principle.
+S ~ Having separate backups in another location is a good idea. ~ nist-800-53:cp-9 ~ in a separate facility or in a fire rated container that is not collocated with the operational system ~ Same control.
+S ~ Text messages are a weak way to deliver login codes. ~ owasp:Multifactor_Authentication_Cheat_Sheet ~ Do not use SMS for high-value or PII-handling applications. ~ SMS is discouraged.
+N ~ Changing your Wi-Fi password every month keeps hackers out. ~ - ~ - ~ Home Wi-Fi passwords are not covered.
+N ~ Hackers mostly work at night. ~ - ~ - ~ Not covered.

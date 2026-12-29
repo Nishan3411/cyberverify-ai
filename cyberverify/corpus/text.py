@@ -8,6 +8,7 @@ traced back to its lead-in sentence (see `evidence_units`).
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 MIN_CHARS, TARGET_CHARS, MAX_CHARS = 120, 900, 1500
 
@@ -117,20 +118,34 @@ def _lead_in(blocks: list[str]) -> str | None:
     return None
 
 
-def evidence_units(text: str) -> list[str]:
-    """Split a passage into self-contained statements for the NLI model.
+@dataclass(frozen=True)
+class Unit:
+    """One statement of a passage: `text` is what the NLI model reads, `quote` is verbatim."""
 
-    Each sentence is one unit. List items are prefixed with their lead-in, otherwise
-    "- MD5" under "Avoid the following algorithms:" would read as a recommendation.
+    text: str
+    quote: str
+
+
+def evidence_units(passage: str) -> list[Unit]:
+    """Split a passage into self-contained statements.
+
+    Each sentence is one unit. List items are read together with their lead-in, otherwise
+    "- MD5" under "Avoid the following algorithms:" would look like a recommendation.
     """
-    units: list[str] = []
+    units: list[Unit] = []
     lead: str | None = None
-    for block in text.split("\n"):
+    for block in passage.split("\n"):
         if block.startswith("- "):
             body = block[2:].strip()
-            units.append(f"{lead} {body}" if lead else body)
+            units.append(Unit(f"{lead} {body}" if lead else body, body))
             continue
         parts = sentences(block)
-        units.extend(p for p in parts if len(p) > 15)
+        units.extend(Unit(p, p) for p in parts if len(p) > 15)
         lead = parts[-1] if parts and parts[-1].endswith(":") else None
     return units
+
+
+def windows(units: list[Unit]) -> list[tuple[str, range]]:
+    """Every unit with its neighbours: a premise of up to three statements and the units it covers."""
+    spans = [range(max(0, i - 1), min(len(units), i + 2)) for i in range(len(units))]
+    return [(" ".join(units[j].text for j in span), span) for span in dict.fromkeys(spans)]
