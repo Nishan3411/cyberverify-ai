@@ -66,7 +66,7 @@ export async function check(text, { server, key }, fetcher = fetch) {
 /** Near a tie between supporting and contradicting evidence, the conflict is the headline. */
 export function summarise({ verdict, confidence, conflicting_evidence: conflicting }) {
   const name = VERDICTS[verdict] ?? verdict;
-  const share = `${Math.round(confidence * 100)}%`;
+  const share = confidence > 0.99 ? "Over 99%" : `${Math.round(confidence * 100)}%`;
   if (conflicting && confidence < 0.6) {
     return { tone: "NOT_ENOUGH_INFO", title: "The sources conflict", detail: `Leans “${name.toLowerCase()}”, ${share}` };
   }

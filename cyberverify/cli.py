@@ -60,7 +60,8 @@ def _verify(args: argparse.Namespace) -> None:
     if args.json:
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return
-    print(f"\n{result['verdict']}  (confidence {result['confidence']:.0%})\n{result['explanation']}\n")
+    confidence = "over 99%" if result["confidence"] > 0.99 else f"{result['confidence']:.0%}"
+    print(f"\n{result['verdict']}  (confidence {confidence})\n{result['explanation']}\n")
     for number, item in enumerate(result["evidence"], 1):
         print(f"[{number}] {item['stance']:<8} {item['strength']:.2f}  {item['title']}\n    \"{item['quote']}\"\n    {item['url']}")
 

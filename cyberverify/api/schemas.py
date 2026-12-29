@@ -71,7 +71,7 @@ class Timing(BaseModel):
 class VerifyResponse(BaseModel):
     claim: str
     verdict: Verdict
-    confidence: float = Field(description="Calibrated probability of the verdict, from a small AI-labelled dev set.")
+    confidence: float = Field(description="Probability scaled on a small AI-labelled dev set. It tends to be too high on unfamiliar claims.")
     probabilities: dict[Verdict, float]
     conflicting_evidence: bool
     explanation: str

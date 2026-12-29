@@ -48,7 +48,7 @@ export function Finding({ result }: { result: Verification }) {
         <h2>{close ? "The sources conflict" : VERDICT_TEXT[result.verdict]}</h2>
         <p className="confidence">
           {close ? `leans “${VERDICT_TEXT[result.verdict].toLowerCase()}”, ` : ""}
-          <strong>{percent(result.confidence)}</strong>{close ? "" : " confidence"}
+          <strong>{result.confidence > 0.99 ? "over 99%" : percent(result.confidence)}</strong>{close ? "" : " confidence"}
         </p>
       </div>
       <dl className="odds">
