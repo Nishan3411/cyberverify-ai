@@ -1,0 +1,70 @@
+# group ~ kind ~ claim ~ what the corpus does and does not say
+# Written by an AI model (Claude). NOT independently verified by a person.
+password-hashing ~ product ~ WordPress stores user passwords with Argon2id by default. ~ No passage covers the WordPress default.
+password-policy ~ statistic ~ More than half of all internet users reuse the same password on several sites. ~ Reuse is discussed, but no such statistic is given.
+password-policy ~ product ~ Microsoft Entra ID blocks passwords shorter than 16 characters. ~ No passage describes this product limit.
+mfa-factors ~ product ~ Google Authenticator backs up its codes to iCloud. ~ No passage describes this feature.
+mfa-factors ~ near-miss ~ TOTP codes are generated with SHA-512 in most authenticator apps. ~ TOTP is covered, but not which hash most apps use.
+biometrics ~ statistic ~ Face recognition has a lower false match rate than fingerprint recognition. ~ Error-rate requirements exist, but the modalities are not compared.
+passkeys ~ statistic ~ Passkey logins are about three times faster than password logins. ~ Speed is not discussed.
+passkeys ~ history ~ The first passkey support shipped in iOS 16. ~ No release history is given.
+cookie-flags ~ history ~ The HttpOnly cookie flag was first introduced in Internet Explorer 6. ~ The origin of the flag is not described.
+https-meaning ~ statistic ~ Over 95 percent of web pages loaded in Chrome use HTTPS. ~ Adoption figures are not given.
+https-meaning ~ product ~ Let's Encrypt is run by the Internet Security Research Group. ~ The operator of the CA is not stated.
+https-meaning ~ statistic ~ Most phishing sites now have a valid TLS certificate. ~ No passage reports the share of phishing sites that use HTTPS.
+certificates ~ history ~ DigiCert acquired Symantec's certificate business in 2017. ~ Company history is outside the corpus.
+hsts ~ statistic ~ The HSTS preload list contains more than 200,000 domains. ~ The list is mentioned, not its size.
+api-transport ~ statistic ~ REST APIs are attacked more often than SOAP services. ~ Attack frequency is not compared.
+sql-injection ~ history ~ SQL injection was first described publicly in 1998 in Phrack magazine. ~ The history of the attack is not covered.
+sql-injection ~ incident ~ The 2023 MOVEit breach was caused by a SQL injection flaw. ~ This incident is not described.
+sql-injection ~ product ~ PostgreSQL limits a prepared statement to 65,535 parameters. ~ Prepared statements are covered, not this limit.
+xss ~ incident ~ The Samy worm infected over one million MySpace profiles in less than a day. ~ No passage gives these figures.
+xss ~ statistic ~ Bug bounty programs pay more for stored XSS than for reflected XSS. ~ Bounty amounts are not covered.
+csrf ~ statistic ~ CSRF accounts for fewer than five percent of reported web vulnerabilities. ~ No share is given.
+clickjacking ~ history ~ The term clickjacking was coined by Robert Hansen and Jeremiah Grossman. ~ The origin of the term is not covered.
+cors ~ product ~ Safari caches CORS preflight responses for at most ten minutes. ~ Browser-specific cache limits are not given.
+ssrf ~ incident ~ The 2019 Capital One breach involved an SSRF attack against the metadata service. ~ The metadata service is covered, not this incident.
+file-upload ~ product ~ ClamAV detects macro malware in DOCX files better than Windows Defender. ~ Products are not compared.
+input-validation ~ statistic ~ Allowlist validation halves the number of vulnerabilities found in penetration tests. ~ No measured effect is given.
+access-control ~ history ~ Google's Zanzibar system was published at USENIX ATC in 2019. ~ Publication details are not stated.
+jwt ~ statistic ~ JSON Web Tokens are used by more than 80 percent of public APIs. ~ No usage share is given.
+oauth ~ history ~ OAuth 1.0 was created in response to a request from Twitter engineers. ~ Origin is not covered.
+symmetric-crypto ~ product ~ Intel processors with AES-NI encrypt more than one gigabyte per second per core. ~ Hardware speed is not covered.
+symmetric-crypto ~ statistic ~ ChaCha20 is faster than AES on phones without hardware acceleration. ~ No speed comparison is given.
+key-storage ~ product ~ AWS KMS charges one dollar per month for each customer managed key. ~ Prices are not covered.
+randomness ~ product ~ Cloudflare uses a wall of lava lamps as an entropy source. ~ Not described.
+post-quantum ~ forecast ~ A quantum computer able to break RSA-2048 will exist before 2035. ~ Migration is covered, but no such prediction is supported.
+docker ~ statistic ~ Alpine-based images start faster than Debian-based images. ~ Start-up time is not compared.
+kubernetes ~ statistic ~ Most Kubernetes clusters in production run on Amazon EKS. ~ Market share is not covered.
+zero-trust ~ history ~ The term zero trust was popularised by Forrester analyst John Kindervag. ~ The origin of the term is not stated.
+llm ~ statistic ~ Larger language models are harder to jailbreak than smaller ones. ~ Model size is not related to jailbreak resistance.
+logging ~ product ~ Splunk compresses raw log data to about 15 percent of its original size. ~ Product details are not covered.
+logging ~ law ~ German law requires web server logs to be deleted after seven days. ~ Retention is discussed only in general terms.
+memory-safety ~ statistic ~ About 70 percent of Microsoft security updates fix memory safety bugs. ~ No such figure is given.
+account-management ~ statistic ~ Offboarding a departing employee takes most companies more than a week. ~ No measured time is given.
+backups ~ statistic ~ Tape backups last longer than backups stored on solid-state drives. ~ Media lifetimes are not compared.
+backups ~ product ~ Veeam supports immutable backups on Linux repositories. ~ The product is not covered.
+hard-coded-credentials ~ incident ~ The Mirai botnet used a list of about 60 default credentials. ~ The list size is not stated.
+disclosure ~ law ~ Researchers in India are protected by law when they report vulnerabilities in good faith. ~ National law is not covered.
+pinning ~ product ~ Instagram's Android app pins its TLS certificates. ~ Specific apps are not described.
+dos ~ incident ~ The largest DDoS attack recorded in 2023 peaked at 398 million requests per second. ~ Record sizes are not given.
+websocket ~ statistic ~ WebSocket connections use less bandwidth than long polling. ~ Bandwidth is not compared.
+xxe ~ incident ~ A Facebook server was found vulnerable to XXE in 2014 and the finder received 33,500 dollars. ~ This case is not described.
+ransomware ~ statistic ~ Hospitals pay ransomware demands more often than banks do. ~ Payment rates are not covered.
+password-policy ~ near-miss ~ Passphrases made of four random words are easier to remember than eight-character random passwords. ~ Length and memorability are discussed, but this comparison is not made.
+mfa-factors ~ near-miss ~ Users find hardware security keys harder to use than authenticator apps. ~ Both are described with pros and cons, without a usability comparison of this kind.
+xss ~ near-miss ~ A Content Security Policy noticeably slows down page rendering. ~ The effect of CSP on speed is not discussed.
+certificates ~ near-miss ~ Elliptic-curve certificates are accepted by fewer browsers than RSA certificates. ~ Key types are covered, not a comparison of browser acceptance.
+docker ~ near-miss ~ Rootless mode makes containers run more slowly. ~ Rootless mode is described for its security benefit, not its speed.
+kubernetes ~ near-miss ~ Kubernetes network policies add measurable latency to pod traffic. ~ Network policies are covered, not their latency.
+supply-chain ~ near-miss ~ Open-source packages contain more vulnerabilities than commercial libraries. ~ Both are treated as supply-chain risks and are not compared.
+ssrf ~ near-miss ~ SSRF flaws are more common in Java applications than in Python applications. ~ SSRF is covered for several languages without comparing frequency.
+people ~ near-miss ~ Annual security awareness training reduces successful phishing attacks by half. ~ Training is required, but no measured effect is given.
+remote-access ~ near-miss ~ Remote workers cause more security incidents than office workers. ~ Remote access controls are covered, not incident rates.
+database ~ near-miss ~ NoSQL databases suffer fewer injection attacks than relational databases. ~ NoSQL injection is covered; frequencies are not compared.
+login-errors ~ near-miss ~ Most websites lock an account after five failed logins. ~ Lockout thresholds are discussed, not what most sites do.
+password-reset ~ near-miss ~ Most password reset links expire within one hour. ~ Links should expire after an appropriate period; actual practice is not reported.
+logging ~ near-miss ~ Most companies keep their security logs for at least one year. ~ Retention must follow requirements; actual practice is not reported.
+csrf ~ near-miss ~ Django generates CSRF tokens that are 64 characters long. ~ Django's CSRF middleware is covered, not its token length.
+password-hashing ~ near-miss ~ Few companies add a pepper to their password hashes. ~ Peppers are explained; adoption is not reported.
+jwt ~ near-miss ~ Verifying an RS256 token takes less time than verifying an ES256 token. ~ Both algorithms are listed, not their speed.

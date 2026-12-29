@@ -1,0 +1,14 @@
+torch
+transformers
+sentence-transformers
+sentencepiece
+protobuf
+rank-bm25
+scikit-learn
+numpy
+fastapi
+uvicorn
+httpx
+pydantic
+pytest
+jsonschema

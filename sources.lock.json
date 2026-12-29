@@ -1,0 +1,842 @@
+{
+ "cwe/cwec.xml.zip": {
+  "bytes": 2119263,
+  "sha256": "bcda44c9abf61ff977f50c3c6649eea5a97a7b0626b0396c2c3ec4bfb973a3dc",
+  "url": "https://cwe.mitre.org/data/xml/cwec_v5.0.xml.zip"
+ },
+ "gsa-https/apis.md": {
+  "bytes": 9068,
+  "sha256": "aa344c6337e3a629b362040ca7e0d29578e931787f2dbc3474cb9f41749ebe82",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/apis.md"
+ },
+ "gsa-https/certificates.md": {
+  "bytes": 12092,
+  "sha256": "648ee1861a3407c42eb120a52797a5f666f2495db99e458e733c789b261b086a",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/certificates.md"
+ },
+ "gsa-https/everything.md": {
+  "bytes": 3454,
+  "sha256": "505752b24ac8ff8f57b59e515934256c7e385fdea822a66d8aadbeeb21fe93c5",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/everything.md"
+ },
+ "gsa-https/faq.md": {
+  "bytes": 11744,
+  "sha256": "ae23bd9dd060cebb528a0f6cfa680bd71e3885b0df883738fdf04b98e505dd22",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/faq.md"
+ },
+ "gsa-https/guide.md": {
+  "bytes": 15559,
+  "sha256": "33135986e85bed5d46739d59d1ea51440c7b58392b47a2a85c214bdf2fdcf3e3",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/guide.md"
+ },
+ "gsa-https/hsts.md": {
+  "bytes": 10877,
+  "sha256": "077d5e662295459ad405ac579100a985815049e73503ca1becf5d83d6fc3d01a",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/hsts.md"
+ },
+ "gsa-https/index.md": {
+  "bytes": 12852,
+  "sha256": "25649429ddbb78f43d6ebe61f887b987253635e6c20c6f7768ceaae0c61adc7d",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/index.md"
+ },
+ "gsa-https/mixed-content.md": {
+  "bytes": 8463,
+  "sha256": "08812a8da0c9e2a5694b5f3244743bfed09fde0b0cbee3ffeab5724dd40aba08",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/mixed-content.md"
+ },
+ "gsa-https/sni.md": {
+  "bytes": 2897,
+  "sha256": "2b52978a9fa87e5bdb8ca46c4b860957188d0bf8ffda6d945671b5a2e0307c9e",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/sni.md"
+ },
+ "gsa-https/technical.md": {
+  "bytes": 9403,
+  "sha256": "0668fded0cdf50c92641611c7cd1fe069592085022da4f77b55af20470114d66",
+  "url": "https://raw.githubusercontent.com/GSA/https/8271c90458204ca79220ea266fa88d6ed2c8515c/pages/technical.md"
+ },
+ "nist-800-218/catalog.json": {
+  "bytes": 253884,
+  "sha256": "fb864f27ccfe2c501737455180db91d8c05285a2ebb3fe1bdf1e193b06081634",
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-218/ver1/json/NIST_SP800-218_ver1_catalog.json"
+ },
+ "nist-800-53/catalog.json": {
+  "bytes": 10448237,
+  "sha256": "64ca6b4161de51ab6af098a7d101d326f14c95e1abf721396cd8a049e8115eeb",
+  "url": "https://raw.githubusercontent.com/usnistgov/oscal-content/f0de6d8d8c059d374f15e0ae07508d82e370fc1d/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json"
+ },
+ "nist-800-63b/aal.html": {
+  "bytes": 37420,
+  "sha256": "36850ba81b2f848213e0846e7f4898c903fc4452f743df5b0876ad3d22a48952",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/aal/index.html"
+ },
+ "nist-800-63b/authenticators.html": {
+  "bytes": 111712,
+  "sha256": "3eaa80bfb466659d05050ab74fee9f0a1c20fb8baea4dbee2ef91f9436ce7c1c",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/authenticators/index.html"
+ },
+ "nist-800-63b/events.html": {
+  "bytes": 41696,
+  "sha256": "14ea622c35f2c7d17b0e00f9c514ab94ed716e3751dc2a80c021914af987443e",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/events/index.html"
+ },
+ "nist-800-63b/glossary.html": {
+  "bytes": 45740,
+  "sha256": "fbacd3d90bc83c600c06e4c50339248515fa39798246df7af34138924d74e491",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/glossary/index.html"
+ },
+ "nist-800-63b/introduction.html": {
+  "bytes": 18898,
+  "sha256": "c8f4f2b8a63a4a69345b94e33550a6dc45d0e852fbad2f4f2b46ba228d65fc29",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/introduction/index.html"
+ },
+ "nist-800-63b/passwords.html": {
+  "bytes": 20913,
+  "sha256": "02f03fb9b41c8c290d864b71f7b459e2c5073ebe0bb5895b3a01e2a7ac69e14b",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/passwords/index.html"
+ },
+ "nist-800-63b/privacy.html": {
+  "bytes": 16420,
+  "sha256": "cb0c4a2e5a6766e2c237a645e08dde366ac232c990d7ce1eb84344b845677a47",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/privacy/index.html"
+ },
+ "nist-800-63b/security.html": {
+  "bytes": 32148,
+  "sha256": "c08b8df7d7e3dd5c47e450edddaa3e5d223f68728be7f5bd6bb8f913f06347f8",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/security/index.html"
+ },
+ "nist-800-63b/session.html": {
+  "bytes": 25379,
+  "sha256": "509318201f0b0b88a4c04fef5e973e5e244705137e28d0c10abb2afe97887785",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/session/index.html"
+ },
+ "nist-800-63b/syncable.html": {
+  "bytes": 30615,
+  "sha256": "5fbca3bfffba03b0d508ed8a4b8fd2235051d811d50250f4bb06e3d5a2793191",
+  "url": "https://raw.githubusercontent.com/usnistgov/800-63-4/4f2487bb81adecdc84ccaac6920bf0b500b379ae/sp800-63b/syncable/index.html"
+ },
+ "owasp/AI-Powered_Advertising_Systems_Security_Cheat_Sheet.md": {
+  "bytes": 23110,
+  "sha256": "400e988bf5c7342120b94e6e9820e4847507a638b4a89135a7138889e946e764",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/AI-Powered_Advertising_Systems_Security_Cheat_Sheet.md"
+ },
+ "owasp/AI_Agent_Security_Cheat_Sheet.md": {
+  "bytes": 45478,
+  "sha256": "444acee88e6b04cab3e678dddac0029226d926bee4ea94f3ce38e0e2ea1afdcf",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/AI_Agent_Security_Cheat_Sheet.md"
+ },
+ "owasp/AML_Sanctions_AI_Agent_Payments_Cheat_Sheet.md": {
+  "bytes": 26261,
+  "sha256": "7ead9e9a6a73565e878d2495cc9ffaa3c80959ffe97149e5003976be5afb2eda",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/AML_Sanctions_AI_Agent_Payments_Cheat_Sheet.md"
+ },
+ "owasp/Abuse_Case_Cheat_Sheet.md": {
+  "bytes": 28276,
+  "sha256": "7acb0abc4ec9062782870aa5e2ef2be9b2e0317026aa1aa610d37c47ebbfce1b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Abuse_Case_Cheat_Sheet.md"
+ },
+ "owasp/Access_Control_Cheat_Sheet.md": {
+  "bytes": 176,
+  "sha256": "4c3f631b959cb88c4aa5b040ec7a6da259fa5a0d01c03c9ce12f5df6face0de7",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Access_Control_Cheat_Sheet.md"
+ },
+ "owasp/Attack_Surface_Analysis_Cheat_Sheet.md": {
+  "bytes": 13606,
+  "sha256": "239f4e4b29db5f8f03632e0ca70d61f1e44bce7dc4e0dbfee32eb0160b47f81b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.md"
+ },
+ "owasp/Authentication_Cheat_Sheet.md": {
+  "bytes": 41221,
+  "sha256": "510dc73e3eb810f62dfe233668bf06f4a97a30da3a9b23a264f1f03dc4993749",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authentication_Cheat_Sheet.md"
+ },
+ "owasp/Authentication_Patterns_Cheat_Sheet.md": {
+  "bytes": 22971,
+  "sha256": "c7a8d3f0d3b29de394e50ad6b51c292295260542b58f7aa13c6bd99d92c2d4ff",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authentication_Patterns_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Cheat_Sheet.md": {
+  "bytes": 30466,
+  "sha256": "c62e4740261fb026be4d1f7ab87698b970e3ea1522c2e9c6f624018e79b2ed6d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md": {
+  "bytes": 6715,
+  "sha256": "f24f68ec8d30ccad79b2e7953a652a07ecab39a64865e3323e1eec7c81c6ee53",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Decisions_And_Output_Handling_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Patterns_Cheat_Sheet.md": {
+  "bytes": 6758,
+  "sha256": "21c44f4373bedc1ae87790f1442996e755a772d57ff38b11b42156fac95dbbd5",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Patterns_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.md": {
+  "bytes": 7406,
+  "sha256": "3bef7efe2175e3fffd4a59c015621e4bdba8998829c6682fbe7114be85179331",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Policy_And_Data_Distribution_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Regression_Testing_Cheat_Sheet.md": {
+  "bytes": 10822,
+  "sha256": "24df50b27a73b682af4ab1cf00e92423c1c58ddfbb3b6976d99be71da960c643",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Regression_Testing_Cheat_Sheet.md"
+ },
+ "owasp/Authorization_Testing_Automation_Cheat_Sheet.md": {
+  "bytes": 24688,
+  "sha256": "7a997a70aa9e46f2e87dde58d00d2fa284ea8a231f2dac7d3630e88999414e80",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Authorization_Testing_Automation_Cheat_Sheet.md"
+ },
+ "owasp/Automotive_Security_Cheat_Sheet.md": {
+  "bytes": 6152,
+  "sha256": "fdd1f04ce615764b3b19079927e297e65b8fa21efd6cfac989cfb0a9d8871bb9",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Automotive_Security_Cheat_Sheet.md"
+ },
+ "owasp/Bean_Validation_Cheat_Sheet.md": {
+  "bytes": 7643,
+  "sha256": "4a215cf2fab7283415bc748de1d204b7c59652587f263af98dbf261ecbf19a61",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Bean_Validation_Cheat_Sheet.md"
+ },
+ "owasp/Bot_Management_and_Anti-Automation_Cheat_Sheet.md": {
+  "bytes": 18464,
+  "sha256": "11ee9bd36b4d0a20f97a55c8f86f89d43066fcc78913b63c4e921d21d49b8913",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.md"
+ },
+ "owasp/Browser_Extension_Vulnerabilities_Cheat_Sheet.md": {
+  "bytes": 15770,
+  "sha256": "96e6dd421d78c996ba08337dac56f3ba54e65178031751e7e945ff682dbaf6ae",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Browser_Extension_Vulnerabilities_Cheat_Sheet.md"
+ },
+ "owasp/Business_Logic_Security_Cheat_Sheet.md": {
+  "bytes": 27156,
+  "sha256": "5285494a6408050e9d1e4f50902c20386ba8cb450951a851eb4c6290d302012e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Business_Logic_Security_Cheat_Sheet.md"
+ },
+ "owasp/C-Based_Toolchain_Hardening_Cheat_Sheet.md": {
+  "bytes": 38014,
+  "sha256": "7b202cf7c43f9e9665c630440e31822ddce1c9d3dc581d487d6be151ada94c3a",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/C-Based_Toolchain_Hardening_Cheat_Sheet.md"
+ },
+ "owasp/CI_CD_Security_Cheat_Sheet.md": {
+  "bytes": 31261,
+  "sha256": "f72fbb1c0328d54f49e453542b4a0160fab6119697c6d25b1eab480242903ebc",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/CI_CD_Security_Cheat_Sheet.md"
+ },
+ "owasp/CORS_Security_Cheat_Sheet.md": {
+  "bytes": 10225,
+  "sha256": "be0aa52d21fddcb446ddb073c982c5542bf57f1888fabd617bfd4b27869092f2",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/CORS_Security_Cheat_Sheet.md"
+ },
+ "owasp/Choosing_and_Using_Security_Questions_Cheat_Sheet.md": {
+  "bytes": 12479,
+  "sha256": "9b009a2e176edadbe84953f5f003133281f2053e5d891f703abd383473106c29",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Choosing_and_Using_Security_Questions_Cheat_Sheet.md"
+ },
+ "owasp/Clickjacking_Defense_Cheat_Sheet.md": {
+  "bytes": 18148,
+  "sha256": "0e55a46037916be379586b4fb4fa2f480ea5d53816f752db23a7c3546bf6e142",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Clickjacking_Defense_Cheat_Sheet.md"
+ },
+ "owasp/Cloud_Secrets_Management_Cheat_Sheet.md": {
+  "bytes": 14243,
+  "sha256": "1b0bb2ff27d7155ad956999b711e9de4de680a711b441a21d9a9e2b1eb52e382",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Cloud_Secrets_Management_Cheat_Sheet.md"
+ },
+ "owasp/Content_Security_Policy_Cheat_Sheet.md": {
+  "bytes": 18927,
+  "sha256": "ce3c05be35a2172294ad582f558d614b7c1adde5f74a6512cf64b3687b6487e0",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Content_Security_Policy_Cheat_Sheet.md"
+ },
+ "owasp/Cookie_Theft_Mitigation_Cheat_Sheet.md": {
+  "bytes": 8780,
+  "sha256": "159b9845f76df328d3ce2b524003fec70bda3b6268fa53ad81c100e36b855782",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Cookie_Theft_Mitigation_Cheat_Sheet.md"
+ },
+ "owasp/Credential_Stuffing_Prevention_Cheat_Sheet.md": {
+  "bytes": 17477,
+  "sha256": "d3ad6e7fce8b568ef9dd2242dde9c2fe26ba88aa80c274407faec503625acc04",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md": {
+  "bytes": 54193,
+  "sha256": "72d3251c4e8e1d8e7d1cc8b763251b258f07e12cb3f48247afbf295e4b33e576",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Cross_Site_Scripting_Prevention_Cheat_Sheet.md": {
+  "bytes": 32660,
+  "sha256": "6677605a6a01c59908c1c4b0f27b40ca9e5e402804d634291f676fd4d0139f1b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Cryptographic_Storage_Cheat_Sheet.md": {
+  "bytes": 21899,
+  "sha256": "9bdcb00e6ea9318f6a0cb33b388dab4e5d08ae92b82d16083ddb971546866594",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Cryptographic_Storage_Cheat_Sheet.md"
+ },
+ "owasp/DOM_Clobbering_Prevention_Cheat_Sheet.md": {
+  "bytes": 13973,
+  "sha256": "118a4e2b9b9301b3c8d0e0832bf1450898d4d130c225358d5749fcb8c6c38af3",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/DOM_Clobbering_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/DOM_based_XSS_Prevention_Cheat_Sheet.md": {
+  "bytes": 29288,
+  "sha256": "421639d8a75fb326981a6823b1a1876da00c7ad6ce8f4f32d7ad6cb631313972",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Database_Security_Cheat_Sheet.md": {
+  "bytes": 9817,
+  "sha256": "10b60df86411251b38eea4b8a81db36c2c06c205d79ed976d01531ce167d267a",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Database_Security_Cheat_Sheet.md"
+ },
+ "owasp/Denial_of_Service_Cheat_Sheet.md": {
+  "bytes": 16257,
+  "sha256": "667446e7c75a9bd1ef971162bc22a478075478234eb157c5ad080caf6a52ddee",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Denial_of_Service_Cheat_Sheet.md"
+ },
+ "owasp/Dependency_Graph_SBOM_Cheat_Sheet.md": {
+  "bytes": 5163,
+  "sha256": "6a05f465580effc5cb27b8867bc0c89ab7386ff101985f601927409901210f53",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Dependency_Graph_SBOM_Cheat_Sheet.md"
+ },
+ "owasp/Deserialization_Cheat_Sheet.md": {
+  "bytes": 27364,
+  "sha256": "d78dd598cfd577b38240d9086d5491eb6eba9a690fc8dc2aade47013fe39b5ce",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Deserialization_Cheat_Sheet.md"
+ },
+ "owasp/Django_REST_Framework_Cheat_Sheet.md": {
+  "bytes": 12978,
+  "sha256": "1da387ad52494c06b7f0e431c958d187bbc57800949d76e966d85f61e4f3d29e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Django_REST_Framework_Cheat_Sheet.md"
+ },
+ "owasp/Django_Security_Cheat_Sheet.md": {
+  "bytes": 17111,
+  "sha256": "d8ae8d14c35c0231adbf75a6de5e4723c3df7100fb5c6bab6dc6554914a5a564",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Django_Security_Cheat_Sheet.md"
+ },
+ "owasp/Docker_Security_Cheat_Sheet.md": {
+  "bytes": 35189,
+  "sha256": "49af19390e5c3d8b2c6c0e5902e310850b1e4934a78fa627b58452d8baa99331",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Docker_Security_Cheat_Sheet.md"
+ },
+ "owasp/DotNet_Security_Cheat_Sheet.md": {
+  "bytes": 15002,
+  "sha256": "7af692ab5e0bf1d5f3f330fc8791a2593a3640f3d071d44581df6008633bf340",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/DotNet_Security_Cheat_Sheet.md"
+ },
+ "owasp/Drone_Security_Cheat_Sheet.md": {
+  "bytes": 20126,
+  "sha256": "7529008536f7be90b9cf455119fc1a6e29d7fdb99dd06d7bf9660f8fe1c63907",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Drone_Security_Cheat_Sheet.md"
+ },
+ "owasp/Email_Validation_and_Verification_Cheat_Sheet.md": {
+  "bytes": 8270,
+  "sha256": "81c526550616a448a50f481013b95aeb3002710cf1f33b84eb7c3ca85f6828dc",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Email_Validation_and_Verification_Cheat_Sheet.md"
+ },
+ "owasp/Error_Handling_Cheat_Sheet.md": {
+  "bytes": 8823,
+  "sha256": "7f7477ba64349ce742d14622645d1e55ab1fcdb3a631d091236dad26de19fbc8",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Error_Handling_Cheat_Sheet.md"
+ },
+ "owasp/FastAPI_Security_Cheat_Sheet.md": {
+  "bytes": 13268,
+  "sha256": "b91e03747d2577d4a8a110775dca0ae2a5147069d21c1d6ffc826fba3ac41de3",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/FastAPI_Security_Cheat_Sheet.md"
+ },
+ "owasp/File_Upload_Cheat_Sheet.md": {
+  "bytes": 15642,
+  "sha256": "04a60259450e210c7a207f3619fcf268d0a8039885481199930a7008d70be1b3",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/File_Upload_Cheat_Sheet.md"
+ },
+ "owasp/Forgot_Password_Cheat_Sheet.md": {
+  "bytes": 12060,
+  "sha256": "a495a93b638fda9d062bde58da26a0c79e4251915999fcbc94ca98491a7c0c05",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Forgot_Password_Cheat_Sheet.md"
+ },
+ "owasp/GitHub_Actions_Security_Cheat_Sheet.md": {
+  "bytes": 21968,
+  "sha256": "c6480cd3406292dd1873680142a559447e32421e2851ef45af6620cbcfe0cdec",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/GitHub_Actions_Security_Cheat_Sheet.md"
+ },
+ "owasp/GraphQL_Cheat_Sheet.md": {
+  "bytes": 27040,
+  "sha256": "1ec78aa8c485f9eafabbf88a9da16f26d9d14f59d46f0d3af1864b5c2fa35405",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/GraphQL_Cheat_Sheet.md"
+ },
+ "owasp/HTML5_Security_Cheat_Sheet.md": {
+  "bytes": 17359,
+  "sha256": "6802d2d6784892f1b1df79d147c875d0ffc9efa807f1c3910213b144eb89f902",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/HTML5_Security_Cheat_Sheet.md"
+ },
+ "owasp/HTTP_Headers_Cheat_Sheet.md": {
+  "bytes": 24135,
+  "sha256": "14f7eeed3072d7aaa68072f7b21c4a80dd69222681e24702c0056f6cb7bfa80b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/HTTP_Headers_Cheat_Sheet.md"
+ },
+ "owasp/HTTP_Request_Smuggling_Prevention_Cheat_Sheet.md": {
+  "bytes": 9715,
+  "sha256": "d445e0dbb43621a602c88fe34fb2f7e0b15110b453d6ecc2978bac653e90b723",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/HTTP_Request_Smuggling_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/HTTP_Strict_Transport_Security_Cheat_Sheet.md": {
+  "bytes": 4032,
+  "sha256": "f4d65d93baa110845ab4568588b5036b1b46910d59c42a97322e776d5439cb5d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.md"
+ },
+ "owasp/Identity_Propagation_Patterns_Cheat_Sheet.md": {
+  "bytes": 7330,
+  "sha256": "8e1f1aeac4b23bd33cf18a6fe4a106d0cbafc4f151c7666b27794f38b5ad4d4f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Identity_Propagation_Patterns_Cheat_Sheet.md"
+ },
+ "owasp/Infrastructure_as_Code_Security_Cheat_Sheet.md": {
+  "bytes": 7798,
+  "sha256": "2eb14da93fb19cdbcc717d637d6811e1c32c8f05ee07d0e3bb183ead07cc721f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.md"
+ },
+ "owasp/Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 5969,
+  "sha256": "c1e78715596c89402f1646ce155914f0b127f9d124c3f10f0e77c890b42efe0d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Injection_Prevention_in_Java_Cheat_Sheet.md": {
+  "bytes": 142,
+  "sha256": "9210fc6a001e685ff10892cd90140cd6cab7f4eead641f7b15eab7931894352a",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Injection_Prevention_in_Java_Cheat_Sheet.md"
+ },
+ "owasp/Input_Validation_Cheat_Sheet.md": {
+  "bytes": 12798,
+  "sha256": "44d7f1ee743afe4403cde74af4d8ca0c3440eeae624425423e96c1ebe57cd146",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Input_Validation_Cheat_Sheet.md"
+ },
+ "owasp/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md": {
+  "bytes": 8000,
+  "sha256": "3b0cef632300124beb38ba4169cc163cfce44dd768885e58fb56b4285c42da7f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/JAAS_Cheat_Sheet.md": {
+  "bytes": 8622,
+  "sha256": "24a12800e65584049db8ed7470d073bd64f9470ad412036404a4b4b2a5d33ffd",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/JAAS_Cheat_Sheet.md"
+ },
+ "owasp/JSON_Web_Token_Cheat_Sheet.md": {
+  "bytes": 36559,
+  "sha256": "a33a9bec24525aba12d0fc51bd3418832f4d5193a3cf97333817bbaf8b67f0ba",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/JSON_Web_Token_Cheat_Sheet.md"
+ },
+ "owasp/JavaScript_and_TypeScript_Security_Cheat_Sheet.md": {
+  "bytes": 10219,
+  "sha256": "90fd109b5b162f402b867769e2111652d5c59efa74d45d02578dc8f4257992fa",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/JavaScript_and_TypeScript_Security_Cheat_Sheet.md"
+ },
+ "owasp/Java_Security_Cheat_Sheet.md": {
+  "bytes": 1759,
+  "sha256": "ec7efe8176110a53ec64e6062a69c0d34b3019fa3cfb6af5836833cbf3b4bfc0",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Java_Security_Cheat_Sheet.md"
+ },
+ "owasp/Key_Management_Cheat_Sheet.md": {
+  "bytes": 31861,
+  "sha256": "cafddfc911dfb251dfd06736d6a5857d395a6c1e08d11fa1ebb46544c027c0c4",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Key_Management_Cheat_Sheet.md"
+ },
+ "owasp/Kubernetes_Security_Cheat_Sheet.md": {
+  "bytes": 70507,
+  "sha256": "b942caed98c78e3b3f3bd073ad1a0408c9f2af7b5516472783102eca2781ef80",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Kubernetes_Security_Cheat_Sheet.md"
+ },
+ "owasp/LDAP_Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 11043,
+  "sha256": "d866a6ab9bd34d440f54b6de333317c15ca669e7230ead126523a2dbf732a2c6",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 41253,
+  "sha256": "90bbed6b45110789d8a0874c8124a1b6a50df64763c2f1a1ad788275f81767d9",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Laravel_Cheat_Sheet.md": {
+  "bytes": 23718,
+  "sha256": "b2c7c2f38b6ab77394595010e2d99713280f6ccd9087163d3bdfe43c4ddd16b0",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Laravel_Cheat_Sheet.md"
+ },
+ "owasp/Legacy_Application_Management_Cheat_Sheet.md": {
+  "bytes": 14325,
+  "sha256": "f69bd38c624efdc5cd6db973b5a7d5c2c53d71cd660184b605dfcf589495d991",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Legacy_Application_Management_Cheat_Sheet.md"
+ },
+ "owasp/Logging_Cheat_Sheet.md": {
+  "bytes": 31298,
+  "sha256": "cd53952baf83183b50a546fe06c905a06f5f25b8852ca3c6a9966116bb9aa238",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Logging_Cheat_Sheet.md"
+ },
+ "owasp/Logging_Vocabulary_Cheat_Sheet.md": {
+  "bytes": 42002,
+  "sha256": "7db643e56ee7b99d8f22c9dab2dea1bd66740053383703f8af34e6335defbc30",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Logging_Vocabulary_Cheat_Sheet.md"
+ },
+ "owasp/MCP_Security_Cheat_Sheet.md": {
+  "bytes": 22802,
+  "sha256": "2432effc70b5ed92b7335627cd044abab69fcb9eb8625f64113799be536daa30",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/MCP_Security_Cheat_Sheet.md"
+ },
+ "owasp/Mass_Assignment_Cheat_Sheet.md": {
+  "bytes": 8827,
+  "sha256": "93b827dfc23a3cdb0b31a32707b9f8647d7b0d7a0344cd9d7efd926dfd9f4ac9",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Mass_Assignment_Cheat_Sheet.md"
+ },
+ "owasp/Micro_Frontend_Security_Cheat_Sheet.md": {
+  "bytes": 7858,
+  "sha256": "73bba36a2f0361448ae1bc9e865ada98692f3bc5259343b53ac780e2f767077a",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Micro_Frontend_Security_Cheat_Sheet.md"
+ },
+ "owasp/Microservices_Security_Cheat_Sheet.md": {
+  "bytes": 9093,
+  "sha256": "8536aca65d330baad4aae41498b0ee1e8dec4732c71905db73c0786b37cac455",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Microservices_Security_Cheat_Sheet.md"
+ },
+ "owasp/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md": {
+  "bytes": 15356,
+  "sha256": "27184a1c0fb37d30c0ea818cb330e702ce6640332cf5de9886c11903ba7e5f85",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Microservices_based_Security_Arch_Doc_Cheat_Sheet.md"
+ },
+ "owasp/Mobile_Application_Security_Cheat_Sheet.md": {
+  "bytes": 18291,
+  "sha256": "9a7897fb9589a317f0b3563b9f5ad10c221c5e33e87d136364125130981bd10c",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Mobile_Application_Security_Cheat_Sheet.md"
+ },
+ "owasp/Multi_Tenant_Security_Cheat_Sheet.md": {
+  "bytes": 25787,
+  "sha256": "ed7322778a3ff954e4667f05f9c1c4ba24657b326a3df6b591e04456e3bd458d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.md"
+ },
+ "owasp/Multifactor_Authentication_Cheat_Sheet.md": {
+  "bytes": 39258,
+  "sha256": "84eeaeed25e872ef64741918a3e80c2149f39c0cc411b3dfc453aae0397f020e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Multifactor_Authentication_Cheat_Sheet.md"
+ },
+ "owasp/NPM_Security_Cheat_Sheet.md": {
+  "bytes": 32000,
+  "sha256": "2b85d5f8f43358e63827054331d25215a56730d96f6cf79429601df2c7517e10",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/NPM_Security_Cheat_Sheet.md"
+ },
+ "owasp/Network_Segmentation_Cheat_Sheet.md": {
+  "bytes": 9496,
+  "sha256": "dcac7ea438e58fc2959e774e1072f4f3f8995ffd7629238896e4b85653a6e348",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Network_Segmentation_Cheat_Sheet.md"
+ },
+ "owasp/Nextjs_Security_Cheat_Sheet.md": {
+  "bytes": 19358,
+  "sha256": "f69020ede46658477769b75a3c184b565ec80fd55ae4b3b9c0f8a50d91f63150",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Nextjs_Security_Cheat_Sheet.md"
+ },
+ "owasp/NoSQL_Security_Cheat_Sheet.md": {
+  "bytes": 8807,
+  "sha256": "41cc7bf838a27fe7ff215ad38f2750fe44eba9a86deb2a870b677b54766c2f49",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/NoSQL_Security_Cheat_Sheet.md"
+ },
+ "owasp/NodeJS_Docker_Cheat_Sheet.md": {
+  "bytes": 31428,
+  "sha256": "0f6e11609574d6d45c404aa1ce6860ef5f089fff3c7c6e431e847cbd4acd1d6e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/NodeJS_Docker_Cheat_Sheet.md"
+ },
+ "owasp/Nodejs_Security_Cheat_Sheet.md": {
+  "bytes": 32016,
+  "sha256": "2b34d65314dd0268881f37d08bdb129f94dd1de7db54d846d7f580f1a06a00ac",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Nodejs_Security_Cheat_Sheet.md"
+ },
+ "owasp/OAuth2_Cheat_Sheet.md": {
+  "bytes": 22097,
+  "sha256": "c2a09a4d5d710e8676614112471656d5103161eca87de1c59196389479f6b196",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/OAuth2_Cheat_Sheet.md"
+ },
+ "owasp/OS_Command_Injection_Defense_Cheat_Sheet.md": {
+  "bytes": 14909,
+  "sha256": "13c0b1809ab2aa8d0027378cb35a27c82b7f30fc24f5de47700d2491f94a6aa6",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.md"
+ },
+ "owasp/Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.md": {
+  "bytes": 12396,
+  "sha256": "aef832fdd71878e1be1aab2af67d34365645fa978751df7be505ea9f865bdd64",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Observability_and_Telemetry_Pipeline_Security_Cheat_Sheet.md"
+ },
+ "owasp/PHP_Configuration_Cheat_Sheet.md": {
+  "bytes": 5115,
+  "sha256": "4a34d53df40f851cc397663726a8540f3a1abdd5d87d3f12e2150856dd101355",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/PHP_Configuration_Cheat_Sheet.md"
+ },
+ "owasp/Passkey_Security_Cheat_Sheet.md": {
+  "bytes": 27690,
+  "sha256": "f2b4baf177eefbc0993c6dbec59cc574ad0f4f3545ffb84cf06cce058e82fa8c",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Passkey_Security_Cheat_Sheet.md"
+ },
+ "owasp/Password_Storage_Cheat_Sheet.md": {
+  "bytes": 20535,
+  "sha256": "3bdf9698159a943a45365479888b71928004c2f5b8737572cba6702594096fc8",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Password_Storage_Cheat_Sheet.md"
+ },
+ "owasp/Path_Traversal_Prevention_Cheat_Sheet.md": {
+  "bytes": 10962,
+  "sha256": "a21ddb414f19267b714a3191083ae2de68c5a4a01390bacf22184953a37a115f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Path_Traversal_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Pinning_Cheat_Sheet.md": {
+  "bytes": 18642,
+  "sha256": "0ca6c11d9039d1ac1e94577ba0d8cea4d316be7afa1c7282a830ca3045d02e6f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Pinning_Cheat_Sheet.md"
+ },
+ "owasp/Post_Quantum_Cryptography_Cheat_Sheet.md": {
+  "bytes": 18286,
+  "sha256": "0ea6f9230cb148d7cf364572a4122b4ceee839939ca67eb8996a448837f2ccde",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Post_Quantum_Cryptography_Cheat_Sheet.md"
+ },
+ "owasp/Prototype_Pollution_Prevention_Cheat_Sheet.md": {
+  "bytes": 2989,
+  "sha256": "468f9279555b7bf3205e7dfa79edf6e2186da27f7f2f24879fe6065fe6e42beb",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Prototype_Pollution_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Query_Parameterization_Cheat_Sheet.md": {
+  "bytes": 7648,
+  "sha256": "a39e833ed3e4f49a47f4621312318ef0f3dfb8255a54a65be3f58a9a2e2dee2e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Query_Parameterization_Cheat_Sheet.md"
+ },
+ "owasp/RAG_Security_Cheat_Sheet.md": {
+  "bytes": 28823,
+  "sha256": "254b97ab31a706338b3b25d030fc68842edcfe901c52677acae51772d45d546f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/RAG_Security_Cheat_Sheet.md"
+ },
+ "owasp/REST_Assessment_Cheat_Sheet.md": {
+  "bytes": 14183,
+  "sha256": "99e5991b67f4a13ffaf642fd0130abca8df7de292f275abd5a365f6e0d9035f6",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/REST_Assessment_Cheat_Sheet.md"
+ },
+ "owasp/REST_Security_Cheat_Sheet.md": {
+  "bytes": 26575,
+  "sha256": "ee8e60bf3168437511cd484385001b7a58d3149c44156736c8ebb8a920b8c742",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/REST_Security_Cheat_Sheet.md"
+ },
+ "owasp/React_Security_Cheat_Sheet.md": {
+  "bytes": 18543,
+  "sha256": "5299a21583ad192b24a549e34f43b0525b6ad70ffe98ec3bdda9a0197b2ce60b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/React_Security_Cheat_Sheet.md"
+ },
+ "owasp/Ruby_on_Rails_Cheat_Sheet.md": {
+  "bytes": 24437,
+  "sha256": "33c131e6ce803ccf34e1fd3df01e5f62fccf9ce85658c6ec3a6166c21c7ad584",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Ruby_on_Rails_Cheat_Sheet.md"
+ },
+ "owasp/SAML_Security_Cheat_Sheet.md": {
+  "bytes": 31690,
+  "sha256": "aea035b38b94000bf76943931e0e23b9358ad4c27c78add3bd3323c08419ab97",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/SAML_Security_Cheat_Sheet.md"
+ },
+ "owasp/SQL_Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 13500,
+  "sha256": "6c377eef95804d03ed29c27b8002a1d714ced833dfc651e1ee69ccf4abdadd6b",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/SSH_Security_Cheat_Sheet.md": {
+  "bytes": 30727,
+  "sha256": "7c3b1f49633c22050ed543c50ff7f66a656e62992227e62f70e7ceef218e7e50",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/SSH_Security_Cheat_Sheet.md"
+ },
+ "owasp/Secrets_Management_Cheat_Sheet.md": {
+  "bytes": 37308,
+  "sha256": "37f30e586cb31d061c414ad8213694a6a392659a34b0aeb7168ba0ed714ed072",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secrets_Management_Cheat_Sheet.md"
+ },
+ "owasp/Secure_AI_Model_Ops_Cheat_Sheet.md": {
+  "bytes": 8125,
+  "sha256": "4d12328a5c39b315382ef22274b2d349a0cc93448497d96b08f5dbe38375fdbb",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_AI_Model_Ops_Cheat_Sheet.md"
+ },
+ "owasp/Secure_Application_Development_Cheat_Sheet.md": {
+  "bytes": 15126,
+  "sha256": "3cc008323a09e44682e1f36d203374a705d3aa2a33556c0e01216a27e90b0408",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_Application_Development_Cheat_Sheet.md"
+ },
+ "owasp/Secure_Cloud_Architecture_Cheat_Sheet.md": {
+  "bytes": 41690,
+  "sha256": "7a2f266dc9f37aed5c201c6823140e22741a32ea6da5bf5ea00be9c844ba4204",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_Cloud_Architecture_Cheat_Sheet.md"
+ },
+ "owasp/Secure_Code_Review_Cheat_Sheet.md": {
+  "bytes": 20920,
+  "sha256": "1b0aba295eccb1817747e56b2ac8433a31b9ab772cc0595ec468fa2e4e566d19",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_Code_Review_Cheat_Sheet.md"
+ },
+ "owasp/Secure_Coding_with_AI_Cheat_Sheet.md": {
+  "bytes": 28129,
+  "sha256": "574a7136df071013fcb284a07cb64e29117f819d7cba9586b642e17830190c96",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.md"
+ },
+ "owasp/Secure_Product_Design_Cheat_Sheet.md": {
+  "bytes": 11223,
+  "sha256": "3a00d4af863adc1badcca14ffb1243daabbd30020364fc09475940414f4e58ff",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Secure_Product_Design_Cheat_Sheet.md"
+ },
+ "owasp/Security_Terminology_Cheat_Sheet.md": {
+  "bytes": 6712,
+  "sha256": "d6964d8597adc4c374037bd4cf514024bdd606fd9e538122a3162fad5b023a09",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Security_Terminology_Cheat_Sheet.md"
+ },
+ "owasp/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md": {
+  "bytes": 9284,
+  "sha256": "e649ee33d37c07dce847b007423c5de94d14c2b1383332e38adc41bc7b31bcb8",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Server_Side_Document_and_Media_Rendering_Cheat_Sheet.md"
+ },
+ "owasp/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md": {
+  "bytes": 30361,
+  "sha256": "17da04a63fd13a3df99fa7d61bb0b25c887ccaad12315e05317a49e5e4fd1bc8",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 7137,
+  "sha256": "540993f21c0679d3f5420e71d74836c8f93eb996c7f6a9716f079a9fc8fff6ec",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Server_Side_Template_Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Serverless_FaaS_Security_Cheat_Sheet.md": {
+  "bytes": 8503,
+  "sha256": "b35929054b6cf360eaa6e220d9dd3fa8455147d1d8b0ffad810476ce4a036440",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md"
+ },
+ "owasp/Session_Management_Cheat_Sheet.md": {
+  "bytes": 58720,
+  "sha256": "1018bc5674515576c302f9576da3e9e65e0cc8c22ead94853bb05b2b642a1831",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Session_Management_Cheat_Sheet.md"
+ },
+ "owasp/Software_Supply_Chain_Security_Cheat_Sheet.md": {
+  "bytes": 25512,
+  "sha256": "e4d1e5d36f560d92af6539d222b6cff8dbca0c8084af258e2af077926da2fcb8",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.md"
+ },
+ "owasp/Subdomain_Takeover_Prevention_Cheat_Sheet.md": {
+  "bytes": 21728,
+  "sha256": "a5de3b44e98469d7dce5002f05bdc33bc476ba086687a8efdfc4d3bee96dc32a",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Subdomain_Takeover_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/Symfony_Cheat_Sheet.md": {
+  "bytes": 24650,
+  "sha256": "279d00dad0e9146febea9b239d02a32cdee3570568e753898e9139a5396172ff",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Symfony_Cheat_Sheet.md"
+ },
+ "owasp/TLS_Cipher_String_Cheat_Sheet.md": {
+  "bytes": 207,
+  "sha256": "7c18cf1cfdb38a87a14a9fc68523b060b76df18f925084dda1ddb112734226a5",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/TLS_Cipher_String_Cheat_Sheet.md"
+ },
+ "owasp/Third_Party_Javascript_Management_Cheat_Sheet.md": {
+  "bytes": 25546,
+  "sha256": "c2c7d7b96e3418d734e992f21f4f182cb8a7155c6e33c0197eb1e1f3d15fc934",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.md"
+ },
+ "owasp/Third_Party_Payment_Gateway_Integration_Cheat_Sheet.md": {
+  "bytes": 5104,
+  "sha256": "0e5f15c43a7fe74356b8f800bc05f0eb65557fc57d3ee91a10751e652ca5eb25",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Third_Party_Payment_Gateway_Integration_Cheat_Sheet.md"
+ },
+ "owasp/Threat_Modeling_Cheat_Sheet.md": {
+  "bytes": 18069,
+  "sha256": "5102d1557d58fdc184e1cb07dbd796f063e8899318e7d83de5b6242cebf74233",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Threat_Modeling_Cheat_Sheet.md"
+ },
+ "owasp/Transaction_Authorization_Cheat_Sheet.md": {
+  "bytes": 17935,
+  "sha256": "27d1895544522c0185f2d5b91adf45b7d946f015d69b37b1e4d135254752a828",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Transaction_Authorization_Cheat_Sheet.md"
+ },
+ "owasp/Transport_Layer_Protection_Cheat_Sheet.md": {
+  "bytes": 225,
+  "sha256": "86ddfbe1de52c3573d687a8fb0e5d3f72d034038c7650d46984e77d7bbff571d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Transport_Layer_Protection_Cheat_Sheet.md"
+ },
+ "owasp/Transport_Layer_Security_Cheat_Sheet.md": {
+  "bytes": 27574,
+  "sha256": "afae24b9109030ba60838d530207d253cc2c22a63d819c02c80eebf6b3c44ad2",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Transport_Layer_Security_Cheat_Sheet.md"
+ },
+ "owasp/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md": {
+  "bytes": 8404,
+  "sha256": "e5b9b5727a2f850e7c716ae5bda68656b690158558ebbff1a3bb43065c53627e",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.md"
+ },
+ "owasp/User_Privacy_Protection_Cheat_Sheet.md": {
+  "bytes": 10857,
+  "sha256": "fe1f80f14d4a26da7a7c726cbabf7c126132caa7e4f6ec34a0efb1734db1eb7c",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/User_Privacy_Protection_Cheat_Sheet.md"
+ },
+ "owasp/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md": {
+  "bytes": 10828,
+  "sha256": "6f55bba3cc85b9a78503aee0dea8644ffa78b264d6fe0b276573637c4a54f151",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.md"
+ },
+ "owasp/Virtual_Patching_Cheat_Sheet.md": {
+  "bytes": 19779,
+  "sha256": "0c91367deae73e6822e43789e011bac9693214c2a8e622ddca28944cb5bc086c",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Virtual_Patching_Cheat_Sheet.md"
+ },
+ "owasp/Vulnerability_Disclosure_Cheat_Sheet.md": {
+  "bytes": 25413,
+  "sha256": "0fcf6ebbcc0b81777b509af254b92835cb3ca0ada35ce82bdb1c80a395ddf5d9",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.md"
+ },
+ "owasp/Vulnerable_Dependency_Management_Cheat_Sheet.md": {
+  "bytes": 26424,
+  "sha256": "30a26ae86b5e54f2c8f4116d637280800f46ed72943bf997538ab0d8976b55f2",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Vulnerable_Dependency_Management_Cheat_Sheet.md"
+ },
+ "owasp/WebSocket_Security_Cheat_Sheet.md": {
+  "bytes": 14682,
+  "sha256": "67dd46e13ad44ce2d683cf4ae50a3e6fd48e118b9d425494f135dbbcf6bf05d6",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/WebSocket_Security_Cheat_Sheet.md"
+ },
+ "owasp/Web_Cache_Security_Cheat_Sheet.md": {
+  "bytes": 11501,
+  "sha256": "12b2391f59796ba5b543495053a59e6338edd03f45bccb2ffbe0b079f8e83b39",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Web_Cache_Security_Cheat_Sheet.md"
+ },
+ "owasp/Web_Frontend_Security_Cheat_Sheet.md": {
+  "bytes": 10242,
+  "sha256": "ea2a622da639084ba71e8c7e125e65ad7b7e98081360dcc8ad355be1c69d9ec5",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Web_Frontend_Security_Cheat_Sheet.md"
+ },
+ "owasp/Web_Service_Security_Cheat_Sheet.md": {
+  "bytes": 10443,
+  "sha256": "8ff921395a01a51527fca5c7b46fe5ec5894b327bec94f4c84f1106265596f50",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Web_Service_Security_Cheat_Sheet.md"
+ },
+ "owasp/Webhook_Security_Cheat_Sheet.md": {
+  "bytes": 23436,
+  "sha256": "0e225138f4bdd9ff5adf737f01208bbfc40959714f4d9008ca05b92ae20828a9",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Webhook_Security_Cheat_Sheet.md"
+ },
+ "owasp/Workload_Identity_Federation_Cheat_Sheet.md": {
+  "bytes": 7919,
+  "sha256": "db5d986c1efb1b7ac8ef0f6a591afca94296ace51ed870b9f531491f5176f257",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Workload_Identity_Federation_Cheat_Sheet.md"
+ },
+ "owasp/XML_External_Entity_Prevention_Cheat_Sheet.md": {
+  "bytes": 33030,
+  "sha256": "4f7d0fbe470f9f338e88b2aa62375f5f7c8abc6ae1e3306bced00fbbadb3e478",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/XML_Security_Cheat_Sheet.md": {
+  "bytes": 17252,
+  "sha256": "106447e90f9dad45fa0167d0818954face499218768a773bad28f59ba7c42f92",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/XML_Security_Cheat_Sheet.md"
+ },
+ "owasp/XPath_Injection_Prevention_Cheat_Sheet.md": {
+  "bytes": 5104,
+  "sha256": "8375c22eb7db5f4e874fb0c86ab8b9119b835c8df73a1afced9156a1ddb955f1",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/XPath_Injection_Prevention_Cheat_Sheet.md"
+ },
+ "owasp/XS_Leaks_Cheat_Sheet.md": {
+  "bytes": 17154,
+  "sha256": "9f528347f5fa4b67316e57e4404a033f7438557d3a71ea8b5630a7403a64b39d",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/XS_Leaks_Cheat_Sheet.md"
+ },
+ "owasp/Zero_Trust_Architecture_Cheat_Sheet.md": {
+  "bytes": 33515,
+  "sha256": "58e5bad742de4b58425c6683da8811e73684bd5a5119d943a32d3ac5ef21999f",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/Zero_Trust_Architecture_Cheat_Sheet.md"
+ },
+ "owasp/gRPC_Security_Cheat_Sheet.md": {
+  "bytes": 17930,
+  "sha256": "2e509919b7ffde7818ab6c96cef6c48092be9fa98bf856bddbe1507652f840fa",
+  "url": "https://raw.githubusercontent.com/OWASP/CheatSheetSeries/eba0e19020c2f584d4f2d1bb42698add98d0d30d/cheatsheets/gRPC_Security_Cheat_Sheet.md"
+ }
+}
