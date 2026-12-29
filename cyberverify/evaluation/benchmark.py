@@ -2,8 +2,9 @@
 
 Claims are written in two plain-text source files that quote the evidence. This module finds
 each quote in the pinned corpus, fills in passage IDs and URLs, and assigns whole topic groups
-to `dev` or `test`, so related claims never sit on both sides of the split. A third split,
-`challenge`, holds claims in everyday wording that were written before looking at the corpus.
+to `dev` or `test`, so related claims never sit on both sides of the split. Two more splits are
+separate files: `challenge` holds claims in everyday wording, written before looking at the corpus,
+and `absolute` holds claims such as "X always prevents Y", half of them true.
 
 Every label was proposed by an AI model. `label_origin` and `human_verified` say so in every
 record, and human reviews are kept in a separate file (see `reviews.py`).
@@ -21,7 +22,8 @@ from .. import config as c
 CLAIMS_PATH = c.BENCHMARK_DIR / "claims.jsonl"
 SOURCE_DIR = c.BENCHMARK_DIR / "source"
 LABEL_CODES = {"S": c.SUPPORTS, "R": c.REFUTES, "N": c.NEI}
-SPLITS = ("dev", "test", "challenge")
+SPLITS = ("dev", "test", "challenge", "absolute")
+EXTRA = {"challenge": "everyday", "absolute": "absolute"}  # split and file name: kind of claim
 DEV_FRACTION = 0.4
 
 
@@ -90,16 +92,17 @@ def compile_benchmark(corpus: list[dict], source_dir: Path = SOURCE_DIR) -> list
     for group, kind, claim, rationale in _rows(source_dir / "claims_not_enough_info.txt", 4):
         add("N", group, kind, claim, "", "", rationale)
     main = len(records)
-    if (source_dir / "challenge.txt").exists():
-        for code, claim, doc_id, quote, rationale in _rows(source_dir / "challenge.txt", 5):
-            add(code, "challenge", "everyday", claim, doc_id, quote, rationale)
+    for split, kind in EXTRA.items():
+        if (source_dir / f"{split}.txt").exists():
+            for code, claim, doc_id, quote, rationale in _rows(source_dir / f"{split}.txt", 5):
+                add(code, split, kind, claim, doc_id, quote, rationale)
 
     repeated = [text for text, n in Counter(r["claim"].lower() for r in records).items() if n > 1]
     problems.extend(f"duplicate claim: {text!r}" for text in repeated)
     if problems:
         raise BenchmarkError("\n".join(problems))
 
-    splits = assign_splits(records[:main]) | {"challenge": "challenge"}
+    splits = assign_splits(records[:main]) | {split: split for split in EXTRA}
     return [
         {
             "id": f"CV-{number:04d}", **r, "split": splits[r["group"]],

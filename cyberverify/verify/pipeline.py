@@ -10,7 +10,7 @@ from urllib.parse import quote as percent_encode
 import numpy as np
 
 from ..config import NEI, REFUTES, SUPPORTS
-from ..corpus.text import Unit, clean, evidence_units, sentences, windows
+from ..corpus.text import Unit, clean, evidence_units, sentences
 from ..retrieval.hybrid import Hit, HybridRetriever, Mode
 from .aggregate import Calibration, decide, relevance_weight, stance_scores
 from .nli import CONTRADICT, ENTAIL, NLIModel
@@ -52,16 +52,11 @@ def split_claims(text: str, limit: int = 8) -> list[str]:
 
 @dataclass
 class ReadPassage:
-    """A retrieved passage with the NLI result for each of its windows."""
+    """A retrieved passage with the NLI result: P(entail), P(contradict), P(neutral)."""
 
     hit: Hit
-    units: list[Unit]
-    spans: list[range]
-    probabilities: np.ndarray  # (windows, 3)
+    probabilities: np.ndarray
     relevance: float | None
-
-    def strongest(self, column: int) -> int:
-        return int(self.probabilities[:, column].argmax())
 
 
 class Verifier:
@@ -71,27 +66,16 @@ class Verifier:
         self.retriever, self.nli, self.calibration, self.mode = retriever, nli, calibration, mode
 
     def read(self, claim: str, hits: list[Hit]) -> list[ReadPassage]:
-        """Compare the claim with every window of the retrieved passages, in one NLI batch."""
-        read, premises = [], []
-        for hit in hits:
-            units = evidence_units(hit.passage["text"])
-            parts = windows(units)
-            premises.extend(text for text, _ in parts)
-            relevance = hit.score if self.mode == "hybrid+rerank" else None
-            read.append(ReadPassage(hit, units, [span for _, span in parts], np.empty((0, 3)), relevance))
-        probabilities = self.nli.predict(premises, claim)
-        start = 0
-        for item in read:
-            item.probabilities = probabilities[start : start + len(item.spans)]
-            start += len(item.spans)
-        return [item for item in read if item.spans]
+        """Compare the claim with every retrieved passage, in one NLI batch."""
+        probabilities = self.nli.predict([hit.passage["text"].replace("\n", " ") for hit in hits], claim)
+        reranked = self.mode == "hybrid+rerank"
+        return [ReadPassage(hit, row, hit.score if reranked else None) for hit, row in zip(hits, probabilities, strict=True)]
 
     @staticmethod
     def scores(read: list[ReadPassage]) -> tuple[float, float]:
         if not read:
             return 0.0, 0.0
-        relevance = [item.relevance for item in read for _ in item.spans]
-        return stance_scores(np.concatenate([item.probabilities for item in read]), relevance)
+        return stance_scores(np.array([item.probabilities for item in read]), [item.relevance for item in read])
 
     def verify(self, text: str) -> dict:
         claim = validate_claim(text)
@@ -103,7 +87,7 @@ class Verifier:
         verdict, probabilities = decide(support, refute, self.calibration)
         evidence = self._evidence(claim, read, verdict)
         finished = time.perf_counter()
-        conflicting = min(support, refute) > self.calibration.abstain
+        conflicting = {SUPPORTS, REFUTES} <= {item["stance"] for item in evidence}
         return {
             "claim": claim,
             "verdict": verdict,
@@ -120,7 +104,7 @@ class Verifier:
         }
 
     def _evidence(self, claim: str, read: list[ReadPassage], verdict: str) -> list[dict]:
-        """One citation per passage, those that decided the verdict first."""
+        """One citation per passage: the deciding one, the strongest against it, then the rest."""
         rows = []
         quotes = self._best_quotes(claim, read)
         for item, (stance, strength, quote) in zip(read, quotes, strict=True):
@@ -137,20 +121,22 @@ class Verifier:
         if verdict == NEI:
             return sorted(rows, key=lambda r: -r["relevance"])
         order = {verdict: 0, "RELATED": 2}
-        return sorted(rows, key=lambda r: (order.get(r["stance"], 1), -r["strength"], -r["relevance"]))
+        rows.sort(key=lambda r: (order.get(r["stance"], 1), -r["strength"], -r["relevance"]))
+        against = next((i for i, r in enumerate(rows) if order.get(r["stance"], 1) == 1), None)
+        if against:
+            rows.insert(1, rows.pop(against))
+        return rows
 
     def _best_quotes(self, claim: str, read: list[ReadPassage]) -> list[tuple[str, float, str]]:
         """For each passage: its stance, how strong it is, and the single sentence that carries it."""
         chosen: list[tuple[str, float, int, list[Unit]]] = []
         for item in read:
-            weight = relevance_weight(item.relevance)
-            support, refute = item.probabilities[:, ENTAIL].max() * weight, item.probabilities[:, CONTRADICT].max() * weight
+            support, refute = item.probabilities[[ENTAIL, CONTRADICT]] * relevance_weight(item.relevance)
             column, stance = (ENTAIL, SUPPORTS) if support >= refute else (CONTRADICT, REFUTES)
             strength = float(max(support, refute))
-            if strength < self.calibration.abstain:
-                stance = "RELATED"
-            chosen.append((stance, strength, column, [item.units[i] for i in item.spans[item.strongest(column)]]))
-        # Score the sentences of each winning window on their own, again in one batch.
+            text = item.hit.passage["text"]
+            chosen.append((stance if strength >= self.calibration.abstain else "RELATED", strength, column, evidence_units(text) or [Unit(text, text)]))
+        # The verdict comes from whole passages. Single sentences are scored only to pick what to highlight.
         single = self.nli.predict([u.text for *_, units in chosen for u in units], claim)
         result, start = [], 0
         for stance, strength, column, units in chosen:

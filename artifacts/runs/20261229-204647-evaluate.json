@@ -1,0 +1,28 @@
+{
+  "id": "20261229-204647-evaluate",
+  "kind": "evaluate",
+  "created_at": "2026-12-29T20:46:47Z",
+  "params": {
+    "corpus_sha256": "1eeb720915649a49274977f38fe16b6e9d3083e611bdb6b8f52943e29e2520d3",
+    "benchmark_sha256": "c06597fab28cf5d227ca9c13ff27e03242f2ffc7890a3f576e9235ec19908772",
+    "passages_read": 5,
+    "abstain": 0.08,
+    "temperature": 0.8136
+  },
+  "metrics": {
+    "test_accuracy": 0.9076,
+    "test_macro_f1": 0.9081,
+    "challenge_accuracy": 0.8222,
+    "challenge_macro_f1": 0.8047,
+    "test_ece": 0.098
+  },
+  "environment": {
+    "commit": "d846afc",
+    "uncommitted_changes": true,
+    "python": "3.12.16",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "device": "mps",
+    "machine": "Darwin arm64"
+  }
+}

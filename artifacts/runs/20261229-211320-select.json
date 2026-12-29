@@ -1,0 +1,22 @@
+{
+  "id": "20261229-211320-select",
+  "kind": "select",
+  "created_at": "2026-12-29T21:13:20Z",
+  "params": {
+    "split": "dev",
+    "claims": 85
+  },
+  "metrics": {
+    "best": "deberta-large-fever / passage",
+    "macro_f1": 0.9765
+  },
+  "environment": {
+    "commit": "d846afc",
+    "uncommitted_changes": true,
+    "python": "3.12.16",
+    "torch": "2.16.0",
+    "transformers": "5.27.1",
+    "device": "mps",
+    "machine": "Darwin arm64"
+  }
+}

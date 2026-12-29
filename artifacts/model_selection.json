@@ -1,0 +1,207 @@
+{
+ "run": "20261229-211320-select",
+ "split": "dev",
+ "claims": 85,
+ "embedders": {
+  "bge-small / dense": {
+   "recall@5": {
+    "value": 0.8208,
+    "low": 0.7193,
+    "high": 0.9173
+   },
+   "recall@10": {
+    "value": 0.8897,
+    "low": 0.802,
+    "high": 0.9649
+   },
+   "mrr@10": {
+    "value": 0.6448,
+    "low": 0.5438,
+    "high": 0.7468
+   }
+  },
+  "bge-small / hybrid": {
+   "recall@5": {
+    "value": 0.8271,
+    "low": 0.7218,
+    "high": 0.9298
+   },
+   "recall@10": {
+    "value": 0.8847,
+    "low": 0.8044,
+    "high": 0.9649
+   },
+   "mrr@10": {
+    "value": 0.7059,
+    "low": 0.5955,
+    "high": 0.8063
+   }
+  },
+  "bge-small / hybrid+rerank": {
+   "recall@5": {
+    "value": 0.9135,
+    "low": 0.8421,
+    "high": 0.975
+   },
+   "recall@10": {
+    "value": 0.9298,
+    "low": 0.8596,
+    "high": 0.9825
+   },
+   "mrr@10": {
+    "value": 0.7813,
+    "low": 0.6903,
+    "high": 0.867
+   }
+  },
+  "minilm / dense": {
+   "recall@5": {
+    "value": 0.7118,
+    "low": 0.5914,
+    "high": 0.8346
+   },
+   "recall@10": {
+    "value": 0.787,
+    "low": 0.6716,
+    "high": 0.8947
+   },
+   "mrr@10": {
+    "value": 0.5743,
+    "low": 0.4615,
+    "high": 0.6872
+   }
+  },
+  "minilm / hybrid": {
+   "recall@5": {
+    "value": 0.8446,
+    "low": 0.7492,
+    "high": 0.9374
+   },
+   "recall@10": {
+    "value": 0.8872,
+    "low": 0.7995,
+    "high": 0.9649
+   },
+   "mrr@10": {
+    "value": 0.6707,
+    "low": 0.5721,
+    "high": 0.775
+   }
+  },
+  "minilm / hybrid+rerank": {
+   "recall@5": {
+    "value": 0.9048,
+    "low": 0.8246,
+    "high": 0.9749
+   },
+   "recall@10": {
+    "value": 0.9123,
+    "low": 0.8421,
+    "high": 0.9825
+   },
+   "mrr@10": {
+    "value": 0.7778,
+    "low": 0.6842,
+    "high": 0.8655
+   }
+  }
+ },
+ "nli": [
+  {
+   "nli": "deberta-large-fever",
+   "premise": "passage",
+   "macro_f1": 0.9765,
+   "accuracy": 0.9765,
+   "pairs": 425,
+   "seconds": 55.4
+  },
+  {
+   "nli": "deberta-base-fever",
+   "premise": "window",
+   "macro_f1": 0.9302,
+   "accuracy": 0.9294,
+   "pairs": 2004,
+   "seconds": 59.9
+  },
+  {
+   "nli": "deberta-large-fever",
+   "premise": "window",
+   "macro_f1": 0.93,
+   "accuracy": 0.9294,
+   "pairs": 2004,
+   "seconds": 140.7
+  },
+  {
+   "nli": "deberta-base-fever",
+   "premise": "passage",
+   "macro_f1": 0.9062,
+   "accuracy": 0.9059,
+   "pairs": 425,
+   "seconds": 25.2
+  },
+  {
+   "nli": "deberta-large-fever",
+   "premise": "sentence",
+   "macro_f1": 0.8833,
+   "accuracy": 0.8824,
+   "pairs": 2050,
+   "seconds": 116.2
+  },
+  {
+   "nli": "deberta-base-fever",
+   "premise": "sentence",
+   "macro_f1": 0.8509,
+   "accuracy": 0.8471,
+   "pairs": 2050,
+   "seconds": 42.1
+  },
+  {
+   "nli": "deberta-base-nli",
+   "premise": "passage",
+   "macro_f1": 0.8337,
+   "accuracy": 0.8353,
+   "pairs": 425,
+   "seconds": 20.9
+  },
+  {
+   "nli": "deberta-base-nli",
+   "premise": "window",
+   "macro_f1": 0.7948,
+   "accuracy": 0.7882,
+   "pairs": 2004,
+   "seconds": 49.3
+  },
+  {
+   "nli": "deberta-small-nli",
+   "premise": "passage",
+   "macro_f1": 0.778,
+   "accuracy": 0.7765,
+   "pairs": 425,
+   "seconds": 12.0
+  },
+  {
+   "nli": "deberta-base-nli",
+   "premise": "sentence",
+   "macro_f1": 0.7475,
+   "accuracy": 0.7412,
+   "pairs": 2050,
+   "seconds": 26.3
+  },
+  {
+   "nli": "deberta-small-nli",
+   "premise": "window",
+   "macro_f1": 0.7103,
+   "accuracy": 0.7059,
+   "pairs": 2004,
+   "seconds": 26.5
+  },
+  {
+   "nli": "deberta-small-nli",
+   "premise": "sentence",
+   "macro_f1": 0.6868,
+   "accuracy": 0.6824,
+   "pairs": 2050,
+   "seconds": 15.1
+  }
+ ]
+}

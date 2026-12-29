@@ -1,0 +1,29 @@
+# NOT YET BUILT OR TESTED. See docs/DEPLOYMENT.md.
+services:
+  cyberverify:
+    build: .
+    image: cyberverify-ai:2.0.0
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CYBERVERIFY_HOST: 0.0.0.0
+      CYBERVERIFY_PORT: "7250"
+      CYBERVERIFY_STATE_DIR: /state
+      CYBERVERIFY_DEVICE: cpu
+    ports:
+      # Only this computer can connect. Put a TLS reverse proxy in front for anyone else.
+      - "127.0.0.1:7250:7250"
+    volumes:
+      - state:/state
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+volumes:
+  state:

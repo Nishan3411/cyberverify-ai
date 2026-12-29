@@ -1,0 +1,60 @@
+{
+  "experiment": "counterexample rule for absolute claims: support = support * (1 - refute)",
+  "decision": "rejected: it lowered accuracy on the absolute split, which was written after the rule was fixed",
+  "run": "20261229-205859-evaluate",
+  "rule_applied_to": "claims with always, never, all, every, any, guarantees, completely, cannot and similar words, except advice",
+  "results": {
+    "dev": {
+      "claims": 85,
+      "with_rule": {
+        "value": 0.9294,
+        "low": 0.8706,
+        "high": 0.9765
+      },
+      "without_rule": {
+        "value": 0.9294,
+        "low": 0.8706,
+        "high": 0.9765
+      }
+    },
+    "test": {
+      "claims": 119,
+      "with_rule": {
+        "value": 0.916,
+        "low": 0.8571,
+        "high": 0.958
+      },
+      "without_rule": {
+        "value": 0.9076,
+        "low": 0.8487,
+        "high": 0.958
+      }
+    },
+    "challenge": {
+      "claims": 45,
+      "with_rule": {
+        "value": 0.8222,
+        "low": 0.7111,
+        "high": 0.9333
+      },
+      "without_rule": {
+        "value": 0.8222,
+        "low": 0.7111,
+        "high": 0.9333
+      }
+    },
+    "absolute": {
+      "claims": 24,
+      "with_rule": {
+        "value": 0.75,
+        "low": 0.5833,
+        "high": 0.9167
+      },
+      "without_rule": {
+        "value": 0.9583,
+        "low": 0.875,
+        "high": 1.0
+      }
+    }
+  }
+}

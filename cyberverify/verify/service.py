@@ -11,7 +11,7 @@ from .nli import NLI_MODELS, TransformerNLI
 from .pipeline import Verifier
 
 ENCODER = "bge-small"
-NLI = "deberta-base-fever"
+NLI = "deberta-large-fever"
 
 
 def load_verifier() -> Verifier:

@@ -1,0 +1,8 @@
+{
+  "abstain": 0.02,
+  "temperature": 0.4203698271216043,
+  "fitted_on": "benchmark dev split",
+  "claims": 85,
+  "benchmark_sha256": "5b80344c679f5196571ce5f1c9360490aa3f8b34eb9a8645396d5e362e132e84",
+  "corpus_sha256": "70b4fbf8302252c238c54967bddb3fc777fa259c6ec9374cf66f89d51c38960f"
+}

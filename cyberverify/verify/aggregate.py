@@ -1,10 +1,10 @@
 """From scored evidence to one calibrated verdict.
 
-For every evidence window the NLI model gives P(entail) and P(contradict), and the reranker
-gives a relevance logit. A window can only count as far as it is relevant:
+For every retrieved passage the NLI model gives P(entail) and P(contradict), and the reranker
+gives a relevance logit. A passage can only count as far as it is relevant:
 
-    support = max over windows of  sigmoid(relevance) * P(entail)
-    refute  = max over windows of  sigmoid(relevance) * P(contradict)
+    support = max over passages of  sigmoid(relevance) * P(entail)
+    refute  = max over passages of  sigmoid(relevance) * P(contradict)
 
 The third score is a constant, `abstain`: the evidence strength a claim needs before the system
 commits. The three scores become probabilities through a temperature-scaled softmax over their
@@ -12,7 +12,7 @@ logarithms. The temperature never changes which verdict wins, only how confident
 abstain threshold decides verdicts and the temperature only calibrates them. Both are fitted on
 the dev split.
 
-The maximum is used instead of a mean or a vote because one explicit sentence settles a claim,
+The maximum is used instead of a mean or a vote because one explicit passage settles a claim,
 while most retrieved passages are merely on topic.
 """
 

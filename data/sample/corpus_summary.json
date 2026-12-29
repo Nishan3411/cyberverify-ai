@@ -1,0 +1,75 @@
+{
+  "sha256": "f197b17fd5857fe9bf65c6518c913d966db6c435508f9fb3efcd142f2a0dbc6d",
+  "passages": 249,
+  "documents": 7,
+  "mean_words": 87.2,
+  "sources": [
+    {
+      "key": "owasp",
+      "name": "OWASP Cheat Sheet Series",
+      "publisher": "OWASP Foundation",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "version": "git eba0e19020",
+      "homepage": "https://cheatsheetseries.owasp.org/",
+      "attribution": "OWASP Cheat Sheet Series, CC BY-SA 4.0. Text was split into passages and Markdown was removed.",
+      "documents": 1,
+      "passages": 31
+    },
+    {
+      "key": "cwe",
+      "name": "Common Weakness Enumeration",
+      "publisher": "The MITRE Corporation",
+      "license": "MITRE CWE Terms of Use",
+      "license_url": "https://cwe.mitre.org/about/termsofuse.html",
+      "version": "CWE 5.0",
+      "homepage": "https://cwe.mitre.org/",
+      "attribution": "CWE is a trademark of The MITRE Corporation. Copyright 2006-2026, The MITRE Corporation.",
+      "documents": 2,
+      "passages": 30
+    },
+    {
+      "key": "nist-800-53",
+      "name": "NIST SP 800-53 Rev. 5",
+      "publisher": "NIST",
+      "license": "Public domain (US Government work)",
+      "license_url": "https://github.com/usnistgov/oscal-content/blob/main/LICENSE.md",
+      "version": "OSCAL git f0de6d8d8c",
+      "homepage": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "attribution": "NIST SP 800-53 Rev. 5, Security and Privacy Controls. Not subject to copyright in the United States.",
+      "documents": 1,
+      "passages": 36
+    },
+    {
+      "key": "nist-800-63b",
+      "name": "NIST SP 800-63B-4",
+      "publisher": "NIST",
+      "license": "Public domain (US Government work)",
+      "license_url": "https://www.nist.gov/open/license",
+      "version": "git 4f2487bb81",
+      "homepage": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "attribution": "NIST SP 800-63B-4, Authentication and Authenticator Management. Not subject to copyright in the United States.",
+      "documents": 1,
+      "passages": 119
+    },
+    {
+      "key": "gsa-https",
+      "name": "The HTTPS-Only Standard",
+      "publisher": "US CIO Council / GSA",
+      "license": "CC0 1.0 / US public domain",
+      "license_url": "https://github.com/GSA/https/blob/master/LICENSE.md",
+      "version": "git 8271c90458",
+      "homepage": "https://github.com/GSA/https",
+      "attribution": "The HTTPS-Only Standard, US CIO Council and GSA. CC0 1.0.",
+      "documents": 2,
+      "passages": 33
+    }
+  ],
+  "topics": {
+    "Authentication": 155,
+    "Transport security": 33,
+    "Passwords": 31,
+    "Input handling": 17,
+    "Injection": 13
+  }
+}

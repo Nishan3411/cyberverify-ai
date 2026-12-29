@@ -1,0 +1,28 @@
+# Absolute claims, half of them true. Written to test a proposed rule ("one counterexample outweighs any
+# support") after the rule was fixed and before any system scored them. The rule failed and was removed;
+# see artifacts/rejected_counterexample_rule.json.
+# label ~ claim ~ document ~ verbatim quote ~ rationale
+R ~ Input validation always prevents OS command injection. ~ cwe:78 ~ Input validation will not always prevent OS command injection ~ The source says it does not always work.
+R ~ Escaping output completely prevents server-side template injection. ~ owasp:Server_Side_Template_Injection_Prevention_Cheat_Sheet ~ It does not prevent SSTI, because escaping applies to the values a template prints ~ Escaping acts on printed values, not on template code.
+R ~ Writing logs to local files guarantees that no record is lost. ~ owasp:Microservices_Security_Cheat_Sheet ~ Local files do not guarantee lossless delivery ~ Rotation, storage limits and node loss can remove records.
+R ~ A non-executable stack completely stops code-reuse attacks. ~ owasp:C-Based_Toolchain_Hardening_Cheat_Sheet ~ does not prevent code-reuse attacks that repurpose existing executable memory ~ Code reuse needs no injected code.
+R ~ Retpoline is fully effective on all x86 processors. ~ cwe:1423 ~ not fully effective on other x86 processors ~ It depends on the processor.
+R ~ Removing a trust relationship guarantees that existing sessions stop working. ~ owasp:Workload_Identity_Federation_Cheat_Sheet ~ Removing a trust relationship alone is not a guarantee that existing sessions stop working. ~ Direct contradiction.
+R ~ Perimeter security always catches malicious code hidden in trusted software. ~ owasp:Zero_Trust_Architecture_Cheat_Sheet ~ bypasses perimeter security completely ~ Supply chain attacks get past the perimeter.
+R ~ A memory-clear operation always erases the stored content completely. ~ cwe:1330 ~ stored memory content is not fully lost after a memory-clear or memory-erase operation ~ Data remanence is exactly this failure.
+R ~ An extra confirmation button completely protects a site against clickjacking. ~ owasp:Clickjacking_Defense_Cheat_Sheet ~ an extra confirmation button alone is not a complete defense against UI redress ~ Direct contradiction.
+R ~ DBSC binds every request to the device key. ~ owasp:Cookie_Theft_Mitigation_Cheat_Sheet ~ DBSC does not bind every request to the key. ~ Direct contradiction.
+R ~ A local database transaction guarantees that external side effects are atomic as well. ~ owasp:Business_Logic_Security_Cheat_Sheet ~ A local database transaction alone cannot make an external side effect atomic with saving its result. ~ The transaction ends at the database.
+R ~ All implementations of passwordless authenticators are hardware-backed. ~ owasp:Authentication_Cheat_Sheet ~ not all implementations are hardware-backed ~ Some support synchronisation or export.
+S ~ Forms derived from DynaActionForm cannot use the Struts Validator. ~ cwe:104 ~ Forms derived from the ActionForm and DynaActionForm classes cannot use the Struts Validator. ~ Stated directly.
+S ~ Block size alone can never determine how much data is safe to encrypt. ~ owasp:Cryptographic_Storage_Cheat_Sheet ~ Block size alone does not determine a safe data-volume limit. ~ Stated directly.
+S ~ Every output of an AI model is untrusted at the point where it enters the page. ~ owasp:AI-Powered_Advertising_Systems_Security_Cheat_Sheet ~ Every model output is untrusted at the DOM boundary ~ The DOM boundary is where output enters the page.
+S ~ Code injected on the stack cannot run when the stack is marked non-executable. ~ owasp:C-Based_Toolchain_Hardening_Cheat_Sheet ~ so code injected on the stack cannot run ~ Stated directly.
+S ~ Legitimate interests cannot replace consent where the law demands consent. ~ owasp:Bot_Management_and_Anti-Automation_Cheat_Sheet ~ legitimate interests cannot replace consent when consent is required ~ Stated directly.
+S ~ Threat modeling is never a one-time exercise. ~ owasp:Threat_Modeling_Cheat_Sheet ~ it is not something that is performed once and never again ~ Same statement in other words.
+S ~ In Java before version 1.5, double-checked locking cannot be achieved without giving up platform independence. ~ cwe:609 ~ cannot be achieved without compromising platform independence ~ Stated directly.
+S ~ All major web application containers offer pooled database connections. ~ cwe:245 ~ Every major web application container provides pooled database connection management ~ Stated directly.
+S ~ Browsers fully support using a Content-Security-Policy and a report-only policy together. ~ owasp:Content_Security_Policy_Cheat_Sheet ~ Browsers fully support the ability of a site to use both Content-Security-Policy and Content-Security-Policy-Report-Only together ~ Stated directly.
+S ~ After a certificate is revoked, all the guarantees it gave are lost. ~ cwe:370 ~ will lose all benefits guaranteed by the certificate ~ Stated directly.
+S ~ Prompt-injection filters cannot establish that the text they let through is safe. ~ owasp:MCP_Security_Cheat_Sheet ~ They cannot establish that the remaining text is safe ~ Stated directly.
+S ~ Data kept in origin storage is available to every remote module that runs in the page. ~ owasp:Micro_Frontend_Security_Cheat_Sheet ~ Treat data exposed in the page or origin storage as available to every remote executing there. ~ The advice rests on this fact.

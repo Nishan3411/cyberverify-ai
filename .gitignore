@@ -13,3 +13,4 @@ data/*
 next-env.d.ts
 *.pem
 dist/
+frontend/public/swagger/

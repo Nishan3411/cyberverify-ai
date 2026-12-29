@@ -15,6 +15,7 @@ MIN_CHARS, TARGET_CHARS, MAX_CHARS = 120, 900, 1500
 _INVISIBLE = re.compile(r"[\u200b\u200c\u200d\ufeff\u00ad]")
 _SPACE = re.compile(r"\s+")
 _MD_IMAGE = re.compile(r"!\[([^\]]*)\]\([^)]*\)")
+_MD_FOOTNOTE = re.compile(r"\s*\[\[\d+\]\]\(#[^)]*\)|\s*\[\^\w+\]")
 _MD_LINK = re.compile(r"\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)")
 _MD_REF_LINK = re.compile(r"\[([^\]]+)\]\[[^\]]*\]")
 _HTML_TAG = re.compile(r"</?[a-zA-Z][^>]*>")
@@ -32,7 +33,7 @@ def clean(text: str) -> str:
 
 def clean_markdown(text: str) -> str:
     """Reduce inline Markdown to the text a reader sees."""
-    text = _MD_IMAGE.sub("", text)
+    text = _MD_FOOTNOTE.sub("", _MD_IMAGE.sub("", text))
     text = _MD_LINK.sub(r"\1", text)
     text = _MD_REF_LINK.sub(r"\1", text)
     text = text.replace("`", "")
@@ -146,6 +147,6 @@ def evidence_units(passage: str) -> list[Unit]:
 
 
 def windows(units: list[Unit]) -> list[tuple[str, range]]:
-    """Every unit with its neighbours: a premise of up to three statements and the units it covers."""
+    """Every unit with its neighbours, up to three statements. Used by the model comparison."""
     spans = [range(max(0, i - 1), min(len(units), i + 2)) for i in range(len(units))]
     return [(" ".join(units[j].text for j in span), span) for span in dict.fromkeys(spans)]

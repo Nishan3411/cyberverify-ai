@@ -14,6 +14,9 @@ NLI_MODELS = {
     "deberta-base-fever": ModelSpec(
         "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli", "6f5cf0a2b59cabb106aca4c287eed12e357e90eb", "MIT"
     ),
+    "deberta-large-fever": ModelSpec(
+        "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli", "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7", "MIT"
+    ),
     "deberta-base-nli": ModelSpec("cross-encoder/nli-deberta-v3-base", "6c749ce3425cd33b46d187e45b92bbf96ee12ec7", "Apache-2.0"),
     "deberta-small-nli": ModelSpec("cross-encoder/nli-deberta-v3-small", "fa2804872c3b4bd748f38c0185cc85775361e735", "Apache-2.0"),
 }
@@ -27,7 +30,7 @@ class NLIModel(Protocol):
 
 
 class TransformerNLI:
-    def __init__(self, key: str = "deberta-base-fever", *, batch_size: int = 16, max_length: int = 320) -> None:
+    def __init__(self, key: str = "deberta-large-fever", *, batch_size: int = 16, max_length: int = 448) -> None:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
@@ -35,7 +38,9 @@ class TransformerNLI:
         self._torch, self._device = torch, device()
         path = local_path(self.spec)
         self._tokenizer = AutoTokenizer.from_pretrained(path)
-        model = AutoModelForSequenceClassification.from_pretrained(path, dtype=torch.float32)
+        # Half precision halves memory and time on a GPU. Scores moved by at most 0.003 in a spot check.
+        dtype = torch.float32 if self._device == "cpu" else torch.float16
+        model = AutoModelForSequenceClassification.from_pretrained(path, dtype=dtype)
         self._model = model.to(self._device).eval()
         self._batch_size, self._max_length = batch_size, max_length
         # Models disagree on label order, so read it from the config instead of assuming it.
