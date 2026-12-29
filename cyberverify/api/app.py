@@ -2,6 +2,7 @@
 
 import json
 import logging
+import signal
 import sys
 from collections.abc import Callable
 from contextlib import asynccontextmanager
@@ -430,6 +431,9 @@ def serve() -> None:
         logging.getLogger(noisy).setLevel(logging.WARNING)
     app = create_app(settings)
     print(f"CyberVerify AI on http://{settings.host}:{settings.port}", file=sys.stderr, flush=True)
+    # uvicorn shuts down gracefully, then raises the signal again for the previous handler. Without this
+    # one the process would die from the signal and look like a crash to Docker or systemd.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     uvicorn.run(
         app, host=settings.host, port=settings.port, log_level="info", server_header=False,
         timeout_graceful_shutdown=settings.shutdown_seconds, proxy_headers=False,

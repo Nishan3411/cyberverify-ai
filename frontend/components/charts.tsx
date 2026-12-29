@@ -99,7 +99,7 @@ export function LineChart({
   label: string; xFormat: (x: number) => string; spaced?: boolean;
 }) {
   const [hover, setHover] = useState<number | null>(null);
-  const W = 520, H = 300, left = 46, right = 14, top = 12, bottom = 42;
+  const W = 520, H = 300, left = 66, right = 14, top = 12, bottom = 42;
   const first = xTicks[0] ?? 0, last = xTicks[xTicks.length - 1] ?? 1;
   // Cut-offs such as 1, 3, 5, 10, 20 are ordered steps, so they get equal spacing.
   const px = (x: number) => {
