@@ -1,8 +1,9 @@
 "use client";
 
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { OwnerGate } from "@/components/OwnerGate";
-import { Highlighted, Loading, Notice, VerdictLabel } from "@/components/ui";
+import { OwnerGate } from "@/components/gate";
+import { Quoted, VerdictLabel } from "@/components/marks";
+import { Head, Loading, Notice } from "@/components/ui";
 import { type Agreement, api, messageOf, type Reveal, type ReviewItem, type ReviewRow, type Verdict } from "@/lib/api";
 import { percent, VERDICT_TEXT } from "@/lib/labels";
 
@@ -71,15 +72,15 @@ function Desk() {
   return (
     <div className="desk">
       <aside aria-label="Claims">
-        <label htmlFor="reviewer">Reviewing as</label>
+        <label className="field" htmlFor="reviewer">Reviewing as</label>
         <input id="reviewer" value={reviewer} maxLength={60} onChange={(e) => setReviewer(e.target.value || "owner")} />
-        <p className="fine">{rows ? `${done} of ${rows.length} answered` : "Loading claims"}</p>
-        {agreement?.kappa != null && <p className="fine">Agreement {percent(agreement.agreement ?? 0)}, kappa {agreement.kappa.toFixed(2)}</p>}
+        <p className="note">{rows ? `${done} of ${rows.length} answered` : "Loading claims"}</p>
+        {agreement?.kappa != null && <p className="note">Agreement {percent(agreement.agreement ?? 0)}, kappa {agreement.kappa.toFixed(2)}</p>}
         <ol>
           {rows?.map((row) => (
             <li key={row.id}>
               <button type="button" aria-current={row.id === current} onClick={() => setCurrent(row.id)}>
-                <span>{row.id}{row.label ? ", answered" : ""}</span>{row.claim}
+                <span>{row.id}{row.label ? ", answered" : ""}</span><b className="words">{row.claim}</b>
               </button>
             </li>
           ))}
@@ -90,7 +91,7 @@ function Desk() {
         {!item && !error && <Loading label="Collecting passages for this claim" />}
         {item && (
           <>
-            <h2 ref={heading} tabIndex={-1} className="claim">{item.claim}</h2>
+            <h2 ref={heading} tabIndex={-1} className="words claim">{item.claim}</h2>
             <form onSubmit={save} className="ballot">
               <fieldset>
                 <legend>Judging only by the passages below, is this claim</legend>
@@ -101,9 +102,9 @@ function Desk() {
                   </label>
                 ))}
               </fieldset>
-              <label htmlFor="note">Note (optional)</label>
+              <label className="field" htmlFor="note">Note (optional)</label>
               <input id="note" value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
-              <div className="composer-foot">
+              <div className="claim-foot">
                 <button className="primary" type="submit" disabled={!label}>{item.revealed ? "Change my answer" : "Save my answer"}</button>
                 {item.revealed && <button type="button" onClick={next}>Next claim</button>}
               </div>
@@ -114,11 +115,11 @@ function Desk() {
                 <p>{item.revealed.rationale}</p>
               </div>
             )}
-            <ol className="hits">
+            <ol className="hits judge">
               {item.passages.map((p) => (
                 <li key={p.id}>
-                  <p className="hit-title"><a href={p.url} target="_blank" rel="noreferrer">{p.title}, {p.section}</a></p>
-                  <p className="hit-text"><Highlighted text={p.text} quote={cited.find((c) => c.passage_id === p.id)?.quote ?? ""} /></p>
+                  <p className="where"><a href={p.url} target="_blank" rel="noreferrer">{p.title}, {p.section}</a></p>
+                  <p className="words"><Quoted text={p.text} quote={cited.find((c) => c.passage_id === p.id)?.quote ?? ""} /></p>
                 </li>
               ))}
             </ol>
@@ -132,10 +133,7 @@ function Desk() {
 export default function ReviewPage() {
   return (
     <>
-      <div className="page-head">
-        <h1>Review the benchmark labels</h1>
-        <p>The labels were written by an AI model. Judge each claim yourself first; the proposed label appears after you answer, so it cannot influence you.</p>
-      </div>
+      <Head title="Label review">An AI model wrote the labels of the benchmark. Judge each claim yourself first. The proposed label appears after you answer, so it cannot influence you.</Head>
       <OwnerGate purpose="Reviews are recorded for the owner of this server."><Desk /></OwnerGate>
     </>
   );

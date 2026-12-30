@@ -111,6 +111,30 @@ Security measures and where they live:
 An owner token chosen by hand through `CYBERVERIFY_OWNER_TOKEN` should be long and random, because it is hashed the same
 fast way.
 
+### What only the app uses
+
+| Endpoint | Module | Notes |
+|---|---|---|
+| `POST /api/inspect` | `verify/inspect.py` | Repeats the steps of a check and keeps what `verify` throws away: both ranks, reranker scores, and the verdict of each search mode with its own fitted threshold. A test confirms that the last mode gives the same verdict as `verify`. |
+| `GET /api/documents`, `/api/documents/{id}` | `api/library.py` | Catalogue and full text of each document, with its nearest neighbours |
+| `GET /api/graph` | `api/library.py` | Links from explicit CWE mentions and from similar text. Similarity is the cosine of the mean passage vectors. |
+| `POST /api/compare` | `api/library.py` | Pairs passages of two documents by similarity. It does not judge whether they agree. |
+| `GET /api/benchmark`, `/api/about` | `api/app.py` | Claims with recorded predictions, and versions |
+
+`api/shelves.py` gives finer topic names to the 702 documents that the corpus rules leave as "General security". Only the
+library uses it. The corpus and its checksum are unchanged.
+
+A text is split into statements by `split_claims`. In a text with several lines, a short line without a full stop is
+taken for a heading and skipped, because "Our new password rules" would otherwise get a verdict.
+
+The app keeps history and projects in the browser's local storage. The server never stores a claim.
+
+## Public site
+
+`site/` is a separate static export without a server. `site/scripts/data.py` runs the real engine once and records the
+corpus layout, one claim with every intermediate step, 49 results and the evaluation. The components that draw a result
+and the evaluation are imported from `frontend/`, so both show the same thing.
+
 ## Browser extension
 
 The extension asks for the context menu, the side panel and its own storage. It cannot read pages: Chrome hands it only

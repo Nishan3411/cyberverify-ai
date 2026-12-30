@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Built and run once with Docker 29.5 on linux/arm64 (Colima), 30 December 2026. About 4 GB; most of the build is embedding the corpus.
+# Built and run once with Docker 29.5 on linux/arm64 (Colima), 30 December 2026, before the interface was redesigned. About 4 GB; most of the build is embedding the corpus.
 # See docs/DEPLOYMENT.md. The finished image holds the models and the knowledge base, so it runs offline.
 
 FROM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS site

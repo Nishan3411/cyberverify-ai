@@ -50,6 +50,11 @@ class BM25Index:
                 result[posting[0]] += weight * posting[1]
         return result
 
+    def frequency(self, term: str) -> int:
+        """In how many documents a term of the index occurs."""
+        posting = self._postings.get(term)
+        return 0 if posting is None else len(posting[0])
+
     def search(self, query: str, k: int) -> list[tuple[int, float]]:
         """Top-k `(document index, score)` pairs with a positive score, ties broken by index."""
         scores = self.scores(query)

@@ -50,6 +50,12 @@ def test_claim_validation_messages():
             validate_claim(text)
 
 
+def test_split_claims_skips_headings_but_keeps_list_items_and_single_lines():
+    text = "Our new password rules\n\nMD5 is broken for passwords.\n- Argon2id resists GPU attacks\n1. TLS protects data in transit"
+    assert split_claims(text) == ["MD5 is broken for passwords.", "Argon2id resists GPU attacks", "TLS protects data in transit"]
+    assert split_claims("MD5 is safe for passwords") == ["MD5 is safe for passwords"]
+
+
 def test_split_claims_skips_questions_fragments_and_repeats():
     text = "Summary\n1. MD5 is broken for passwords. Is SHA-1 any better?\n- MD5 is broken for passwords.\nArgon2id resists GPU attacks."
     assert split_claims(text) == ["MD5 is broken for passwords.", "Argon2id resists GPU attacks."]

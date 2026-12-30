@@ -6,13 +6,14 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="options">
-    <h1>CyberVerify settings</h1>
+    <header><strong class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M11 4H4v24h7M21 4h7v24h-7" /><path class="tick" d="m9.500 16.500 4.800 5L23 10.500" /></svg> CyberVerify</strong></header>
+    <h1>Settings</h1>
     <form id="form">
       <label for="server">Server address</label>
       <input id="server" type="url" required />
       <label for="key">API key</label>
       <input id="key" type="password" autocomplete="off" spellcheck="false" required />
-      <p class="fine">Create a key on the Developers page of your server. It is stored in this browser profile and sent only to the address above.</p>
+      <p class="fine">Create a key on the page “API and extension” of your server. It is stored in this browser profile and sent only to the address above.</p>
       <button class="primary" type="submit">Save</button>
     </form>
     <p id="status" role="status"></p>

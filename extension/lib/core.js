@@ -68,7 +68,7 @@ export function summarise({ verdict, confidence, conflicting_evidence: conflicti
   const name = VERDICTS[verdict] ?? verdict;
   const share = confidence > 0.99 ? "Over 99%" : `${Math.round(confidence * 100)}%`;
   if (conflicting && confidence < 0.6) {
-    return { tone: "NOT_ENOUGH_INFO", title: "The sources conflict", detail: `Leans “${name.toLowerCase()}”, ${share}` };
+    return { tone: "CONFLICT", title: "The sources conflict", detail: `Leans “${name.toLowerCase()}”, ${share}` };
   }
   return { tone: verdict, title: name, detail: `${share} confidence${conflicting ? ", but some passages disagree" : ""}` };
 }

@@ -211,6 +211,27 @@ def test_review_hides_the_label_until_the_reviewer_answers(owner):
     assert owner.get("/api/reviews/CV-9999").status_code == 404
 
 
+def test_the_workspace_reads_documents_and_the_benchmark(client):
+    documents = client.get("/api/documents").json()["documents"]
+    assert {"id", "source", "title", "topic", "passages"} == set(documents[0])
+    assert client.get(f"/api/documents/{documents[0]['id']}").json()["text"]
+    assert client.get("/api/documents/owasp:Nothing").status_code == 404
+    assert len(client.get("/api/graph").json()["documents"]) == len(documents)
+    pair = {"left": documents[0]["id"], "right": documents[1]["id"]}
+    assert client.post("/api/compare", json=pair).status_code == 200
+    assert client.post("/api/compare", json=pair | {"right": pair["left"]}).status_code == 404
+    claims = client.get("/api/benchmark").json()["claims"]
+    assert len(claims) == len(benchmark.load()) and not any(c["human_verified"] for c in claims)
+    assert client.get("/api/about").json()["limits"]["claim_characters"] == 400
+
+
+def test_an_inspection_costs_two_requests(start):
+    client = start(web_rate=5)
+    wait_ready(client)
+    assert client.post("/api/inspect", json=CLAIM).headers["x-ratelimit-remaining"] == "3"
+    assert client.post("/api/inspect", json={"claim": "Is it safe?"}).status_code == 422
+
+
 def test_pages_carry_a_strict_policy_and_stay_inside_the_web_folder(client):
     home = client.get("/")
     policy = home.headers["content-security-policy"]

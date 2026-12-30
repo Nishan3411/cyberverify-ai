@@ -21,6 +21,11 @@ PASSAGES_READ = 5
 _NO_TEXT_FRAGMENT = frozenset({"nist-800-53", "nist-800-218"})
 
 
+_BULLET = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+")
+_END_MARK = re.compile(r"[.!?;:…][\"'”’)\]]*$")
+MAX_HEADING_WORDS = 8
+
+
 class ClaimError(ValueError):
     """The input cannot be checked as a claim. The message is safe to show to users."""
 
@@ -39,8 +44,13 @@ def validate_claim(text: str) -> str:
 def split_claims(text: str, limit: int = 8) -> list[str]:
     """Checkable sentences of a longer text. Questions, headings and fragments are skipped."""
     claims: list[str] = []
-    for line in text.splitlines():
-        for sentence in sentences(clean(re.sub(r"^\s*(?:[-*•]|\d+[.)])\s+", "", line))):
+    lines = [line for line in text.splitlines() if line.strip()]
+    for line in lines:
+        body = clean(_BULLET.sub("", line))
+        # A short line without an end mark is a heading, unless it is a list item or the whole text.
+        if len(lines) > 1 and body == clean(line) and len(body.split()) <= MAX_HEADING_WORDS and not _END_MARK.search(body):
+            continue
+        for sentence in sentences(body):
             try:
                 claim = validate_claim(sentence)
             except ClaimError:

@@ -30,6 +30,11 @@ class SearchRequest(_Request):
     mode: Literal["bm25", "dense", "hybrid", "hybrid+rerank"] = "hybrid+rerank"
 
 
+class CompareRequest(_Request):
+    left: str = Field(min_length=1, max_length=200)
+    right: str = Field(min_length=1, max_length=200)
+
+
 class LoginRequest(_Request):
     token: str = Field(min_length=1, max_length=200)
 

@@ -22,10 +22,14 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .. import __version__
 from .. import config as c
 from ..evaluation import benchmark, reviews, tracking
-from ..verify.pipeline import ClaimError, Verifier, split_claims, validate_claim
+from ..verify.aggregate import Calibration
+from ..verify.inspect import inspect
+from ..verify.pipeline import MAX_CLAIM_CHARS, ClaimError, Verifier, split_claims, validate_claim
 from .engine import Engine, NotReady
+from .library import Library
 from .schemas import (
     ClaimRequest,
+    CompareRequest,
     KeyRequest,
     LoginRequest,
     Problem,
@@ -44,6 +48,7 @@ MAX_BODY_BYTES = 64 * 1024
 SESSION_COOKIE = "cyberverify_owner"
 LOGIN_ATTEMPTS_PER_MINUTE = 5
 REVIEW_PASSAGES = 6
+INSPECT_COST = 2  # reads up to 20 passages instead of 5
 log = logging.getLogger("cyberverify")
 
 API_DESCRIPTION = """Checks cybersecurity claims against a fixed set of public documents and returns the verdict with
@@ -119,6 +124,16 @@ def _hit(hit) -> dict:
     return {k: p[k] for k in ("source", "title", "section", "text", "url", "version", "license")} | {
         "passage_id": p["id"], "score": round(float(hit.score), 4), "bm25_rank": hit.bm25_rank, "dense_rank": hit.dense_rank,
     }
+
+
+def model_card() -> dict | None:
+    """Names and revisions of the models, or None before the corpus is built."""
+    from ..verify.service import model_card as card
+
+    try:
+        return card()
+    except FileNotFoundError:
+        return None
 
 
 def _default_loader() -> Verifier:
@@ -282,6 +297,60 @@ def create_app(settings: Settings | None = None, load: Callable[[], Verifier] = 
     async def site_search(body: SearchRequest, request: Request, response: Response):
         spend(response, f"ip:{caller_ip(request)}", settings.web_rate)
         return await search(body)
+
+    def fitted() -> dict[str, Calibration]:
+        report = _read_json(c.ARTIFACTS_DIR / "evaluation.json") or {}
+        return {mode: Calibration(float(v["abstain"]), float(v["temperature"])) for mode, v in report.get("fitted", {}).items()}
+
+    @site.post("/inspect")
+    async def site_inspect(body: ClaimRequest, request: Request, response: Response):
+        """All candidates behind one verdict, and what each search mode would have decided."""
+        claim = validate_claim(body.claim)
+        spend(response, f"ip:{caller_ip(request)}", settings.web_rate, INSPECT_COST)
+        return await engine.run(lambda v: inspect(v, claim, fitted()))
+
+    shelf: dict[str, Library] = {}
+
+    def library(v: Verifier) -> Library:
+        # Built on first use. The engine runs one job at a time, so this cannot race.
+        if "library" not in shelf:
+            shelf["library"] = Library(v.retriever)
+        return shelf["library"]
+
+    @site.get("/documents")
+    async def documents():
+        return {"documents": await engine.run(lambda v: library(v).catalogue)}
+
+    @site.get("/documents/{doc_id:path}")
+    async def document(doc_id: str):
+        found = await engine.run(lambda v: library(v).document(doc_id))
+        if found is None:
+            raise HTTPException(404, "No document with that id.")
+        return found
+
+    @site.get("/graph")
+    async def graph():
+        return await engine.run(lambda v: library(v).graph)
+
+    @site.post("/compare")
+    async def compare(body: CompareRequest):
+        found = await engine.run(lambda v: library(v).compare(body.left, body.right))
+        if found is None:
+            raise HTTPException(404, "Choose two different documents from the library.")
+        return found
+
+    @site.get("/benchmark")
+    def benchmark_claims():
+        """Every claim with its AI-written label and, for held-out claims, the recorded verdict."""
+        predictions = (_read_json(c.ARTIFACTS_DIR / "evaluation.json") or {}).get("predictions", {})
+        keep = ("id", "claim", "label", "group", "kind", "split", "rationale", "evidence", "human_verified")
+        return {"claims": [{k: r[k] for k in keep} | {"prediction": predictions.get(r["id"])} for r in benchmark.load()]}
+
+    @site.get("/about")
+    async def about():
+        return {
+            "version": __version__, "state": engine.state, "models": model_card(), "limits": {"web_rate": settings.web_rate, "claim_characters": MAX_CLAIM_CHARS, "text_claims": 8},
+        }
 
     @site.get("/corpus")
     def corpus():

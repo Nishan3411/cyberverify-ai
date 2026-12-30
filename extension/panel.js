@@ -11,14 +11,29 @@ function element(tag, className, ...children) {
   return node;
 }
 
-function evidence(item) {
+const SHAPES = {
+  SUPPORTS: "M3.500 10.500 8 15.200 16.500 5", REFUTES: "M4.500 4.500l11 11M15.500 4.500l-11 11", RELATED: "M6 10a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+  NOT_ENOUGH_INFO: "M3 10h4M8.500 10h3M13 10h4", CONFLICT: "M3 6.500h11l-3-3M17 13.500H6l3 3",
+};
+
+/** The shape says the same as the colour, for readers who cannot tell the colours apart. */
+function shape(name, size) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), path = document.createElementNS(svg.namespaceURI, "path");
+  for (const [key, value] of Object.entries({ viewBox: "0 0 20 20", width: size, height: size, "aria-hidden": "true" })) svg.setAttribute(key, value);
+  path.setAttribute("d", SHAPES[name] ?? SHAPES.RELATED);
+  svg.append(path);
+  return svg;
+}
+
+function evidence(item, index) {
   const start = item.passage.indexOf(item.quote);
-  const quote = element("blockquote", "", ...(start < 0 ? [item.quote] : [element("mark", "", item.quote)]));
+  const quote = element("blockquote", "", ...(start < 0 ? [item.quote] : [element("mark", item.stance, item.quote)]));
   const link = safeLink(item.quote_url);
   const title = `${item.title}, ${item.section}`;
   const source = link ? element("a", "", title) : element("span", "", title);
   if (link) Object.assign(source, { href: link, target: "_blank", rel: "noreferrer" });
-  return element("li", "", element("strong", item.stance, STANCES[item.stance] ?? item.stance), quote, source);
+  const stance = element("span", `stance ${item.stance}`, shape(item.stance, 15), STANCES[item.stance] ?? item.stance);
+  return element("li", "", element("span", "letter", `[${"ABCDE"[index]}]`), element("div", "", stance, quote, source));
 }
 
 function finding(result) {
@@ -26,7 +41,7 @@ function finding(result) {
   return element(
     "article", "",
     element("p", "claim", result.claim),
-    element("h2", headline.tone, headline.title),
+    element("h2", headline.tone, shape(headline.tone, 24), headline.title),
     element("p", "fine", headline.detail),
     element("ol", "", ...result.evidence.slice(0, 3).map(evidence)),
   );

@@ -26,10 +26,16 @@ cannot be invented. When sources pull in both directions, the page leads with th
   800-218, and the US HTTPS-Only Standard. Versions are pinned and checked by SHA-256.
 - **Hybrid search**: BM25 and embeddings, fused by rank, then reordered by a cross-encoder.
 - **Verdicts** from a language inference model, with an abstain rule and a scaled confidence.
+- **Whole texts**: paste a policy or an article, and each statement is marked where it stands.
+- **Library** of all 1,437 documents, a side-by-side comparison, and a graph of mentions and similar texts.
+- **Every step on request**: how each search ranked a passage, and which verdict each search mode would give.
+- **Projects and history**, kept in your browser only.
 - **Evaluation dashboard** with confidence intervals, an ablation, calibration charts and every mistake listed.
 - **Blind label review** with agreement statistics and export.
 - **Developer API** with keys, rate limits and an OpenAPI reference.
 - **Browser extension** for Chrome: select text, choose "Check with CyberVerify", read the verdict in the side panel.
+
+![A text with six checked statements, each marked in place](docs/images/research.png)
 
 ## How it works
 
@@ -45,6 +51,7 @@ flowchart LR
 ```
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains each step, the design decisions and what was tried and dropped.
+[docs/DESIGN.md](docs/DESIGN.md) explains the interface.
 
 ## Quick start
 
@@ -76,7 +83,7 @@ The strongest evidence supports the claim. Query Parameterization Cheat Sheet, s
 
 ## API
 
-Create a key on the **Developers** page or with `.venv/bin/python -m cyberverify keys create my-tool`.
+Create a key on the page **API and extension** or with `.venv/bin/python -m cyberverify keys create my-tool`.
 
 ```bash
 curl http://127.0.0.1:7250/v1/verify \
@@ -158,15 +165,20 @@ Measured on an Apple M5 with 16 GB using its GPU, with `python -m cyberverify ev
 .venv/bin/python -m pytest
 (cd frontend && npm run typecheck)
 (cd extension && npm test)
+(cd site && npm ci && npm run build && npm run check)
 ```
 
-72 Python tests and 7 extension tests pass on the machine above. One of the Python tests starts the real server with the
+83 Python tests and 7 extension tests pass on the machine above. One of the Python tests starts the real server with the
 real models and a small sample of the documents. It checks verdicts, stops the server with SIGTERM, starts it again and
 confirms that the keys, usage and reviews are still there. CI is configured in `.github/workflows/ci.yml` to run the same
 commands, but has not run yet.
 
-The extension was also loaded in Chromium 161 once by script: settings, a selection sent through its menu handler, and
-the resulting panel. Clicking the real context menu and opening the side panel still need a check by hand.
+Two more checks open every page in Chromium at 11 sizes, apply the WCAG 2.2 AA rules of axe and carry out the main
+tasks: `npm run check` in `site`, and `npm run check` in `frontend`, which needs a running server (see the top of
+`frontend/scripts/check.mjs`). Both pass. They do not replace a test with a screen reader, which has not been done.
+
+The extension was also loaded in Chromium by script: settings, a selection placed in its storage, and the resulting
+panel. Clicking the real context menu and opening the side panel still need a check by hand.
 
 ## Project layout
 
@@ -177,7 +189,8 @@ the resulting panel. Clicking the real context menu and opening the side panel s
 | `cyberverify/verify` | Language inference, aggregation and explanations |
 | `cyberverify/evaluation` | Benchmark, metrics, runs and human reviews |
 | `cyberverify/api` | Server, keys, limits and security headers |
-| `frontend`, `extension` | Next.js site and Chrome extension |
+| `frontend`, `extension` | The app (Next.js) and the Chrome extension |
+| `site` | Public website, built from recorded results |
 | `benchmark`, `artifacts` | Claims with their sources, and recorded results |
 
 ## Limitations

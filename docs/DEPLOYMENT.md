@@ -31,7 +31,7 @@ the owner token, keys, usage and reviews survive a restart.
 
 ## Container
 
-Built and run on linux/arm64 with three CPU cores: health check, key required, verdicts, and the same key valid after a restart.
+The version before the current interface was built and run on linux/arm64 with three CPU cores: health check, key required, verdicts, and the same key valid after a restart.
 The image is about 4 GB, used 2.5 GB of memory, and took 5 to 8 seconds per claim. linux/amd64 has not been tried.
 
 ```bash
@@ -70,6 +70,13 @@ CYBERVERIFY_SECURE_COOKIES=1
 leave it off, or callers could invent addresses to escape the limit. The proxy must pass the original `Host` header,
 as Caddy does by default. With nginx, add `proxy_set_header Host $host;`. If something probes the server by IP
 address or container name, add that name to the allowed hosts too.
+
+## The public site
+
+`site/` is separate from the app and optional. `npm ci` in both `frontend` and `site`, then `npm run build` in `site`,
+writes static files to `site/out`, which any web server or static host can serve. For a path below the domain, such as
+GitHub Pages, set `SITE_BASE=/cyberverify-ai` for the build. It has not been deployed so far. After a change of the
+corpus, the models or the evaluation, run `.venv/bin/python site/scripts/data.py` first, or the site shows old results.
 
 ## Backup and restore
 

@@ -44,3 +44,30 @@ jobs:
         working-directory: frontend
       - run: npm test
         working-directory: extension
+
+  # The app needs 2 GB of models and an embedded corpus for its browser check (`npm run check` in frontend), so that one
+  # runs on a developer's computer. The public site works from recorded results and is checked here.
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: { NEXT_TELEMETRY_DISABLED: "1" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+          cache: npm
+          cache-dependency-path: "*/package-lock.json"
+      # The site shares components, marks and colours with the app.
+      - run: npm ci
+        working-directory: frontend
+      - run: npm ci
+        working-directory: site
+      - run: npm run build
+        working-directory: site
+      - run: npm run typecheck
+        working-directory: site
+      - run: npx playwright install --with-deps chromium
+        working-directory: site
+      - run: npm run check
+        working-directory: site

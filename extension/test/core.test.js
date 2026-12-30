@@ -49,6 +49,7 @@ test("check explains every failure", async () => {
 
 test("a close call between sources is reported as a conflict", () => {
   assert.equal(summarise({ verdict: "SUPPORTS", confidence: 0.51, conflicting_evidence: true }).title, "The sources conflict");
+  assert.equal(summarise({ verdict: "SUPPORTS", confidence: 0.51, conflicting_evidence: true }).tone, "CONFLICT");
   assert.equal(summarise({ verdict: "SUPPORTS", confidence: 0.9, conflicting_evidence: true }).title, "Supported");
   assert.equal(summarise({ verdict: "NOT_ENOUGH_INFO", confidence: 0.5, conflicting_evidence: false }).title, "Not enough evidence");
 });

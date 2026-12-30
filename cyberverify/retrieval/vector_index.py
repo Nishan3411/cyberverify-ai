@@ -39,6 +39,11 @@ class FlatIndex:
         top = top[np.lexsort((top, -scores[top]))]
         return [(int(i), float(scores[i])) for i in top]
 
+    @property
+    def matrix(self) -> np.ndarray:
+        """All vectors, one unit-length row for each passage."""
+        return self._vectors
+
     def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         np.save(path, self._vectors)

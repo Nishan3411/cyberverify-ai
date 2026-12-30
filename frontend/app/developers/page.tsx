@@ -1,9 +1,9 @@
 "use client";
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
-import { OwnerGate } from "@/components/OwnerGate";
+import { OwnerGate } from "@/components/gate";
 import { DataTable } from "@/components/charts";
-import { Loading, Notice } from "@/components/ui";
+import { Head, Loading, Notice } from "@/components/ui";
 import { api, type ApiKey, messageOf } from "@/lib/api";
 
 function Keys() {
@@ -52,9 +52,9 @@ function Keys() {
   return (
     <section className="block">
       <h2>API keys</h2>
-      <form className="searchbar" onSubmit={create}>
-        <div><label htmlFor="key-name">Name of the new key</label><input id="key-name" value={name} maxLength={60} required onChange={(e) => setName(e.target.value)} /></div>
-        <div><label htmlFor="key-rate">Requests per minute</label><input id="key-rate" type="number" min={1} max={10000} value={rate} required onChange={(e) => setRate(e.target.valueAsNumber || 1)} /></div>
+      <form className="inline" onSubmit={create}>
+        <label className="field">Name of the new key<input value={name} maxLength={60} required onChange={(e) => setName(e.target.value)} /></label>
+        <label className="field">Requests per minute<input type="number" min={1} max={10000} value={rate} required onChange={(e) => setRate(e.target.valueAsNumber || 1)} /></label>
         <button className="primary" type="submit">Create key</button>
       </form>
       {error && <Notice tone="error"><p>{error}</p></Notice>}
@@ -88,10 +88,7 @@ export default function DevelopersPage() {
   useEffect(() => setOrigin(window.location.origin), []);
   return (
     <>
-      <div className="page-head">
-        <h1>Use it from your own tools</h1>
-        <p>A small JSON API returns the same verdicts, quotes and links as this site. The <a href="/docs">API reference</a> documents every field.</p>
-      </div>
+      <Head title="API and extension" actions={<a className="button" href="/docs">API reference</a>}>A small JSON API returns the same verdicts, quotes and links as this site.</Head>
       <section className="block">
         <h2>Check a claim</h2>
         <pre tabIndex={0}><code>{`curl ${origin}/v1/verify \\
@@ -106,7 +103,7 @@ export default function DevelopersPage() {
             [<code key="3">POST /v1/search</code>, "Returns the passages that match a query."],
           ]}
         />
-        <p className="fine">Every answer has <code>X-RateLimit-Remaining</code>. After the limit you get status 429 with <code>Retry-After</code> in seconds.</p>
+        <p className="note">Every answer has <code>X-RateLimit-Remaining</code>. After the limit you get status 429 with <code>Retry-After</code> in seconds.</p>
       </section>
       <section className="block">
         <h2>Browser extension</h2>
