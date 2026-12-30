@@ -31,8 +31,8 @@ the owner token, keys, usage and reviews survive a restart.
 
 ## Container
 
-**The `Dockerfile` and `docker-compose.yml` have not been built or tested yet.** They follow the local setup, which is
-tested, but expect to fix details on the first build.
+Built and run on linux/arm64 with three CPU cores: health check, key required, verdicts, and the same key valid after a restart.
+The image is about 4 GB, used 2.5 GB of memory, and took 5 to 8 seconds per claim. linux/amd64 has not been tried.
 
 ```bash
 cp .env.example .env

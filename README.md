@@ -188,7 +188,8 @@ the resulting panel. Clicking the real context menu and opening the side panel s
 - It judges claims against six English sources. "Not enough evidence" says nothing about whether a claim is true.
 - It reads passages one at a time and cannot combine several of them into an argument.
 - NIST SP 800-53 and 800-218 links open the publication page, not the exact control.
-- The `Dockerfile` and `docker-compose.yml` have **not been built or tested**. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+- The container works on linux/arm64 but is slow without a GPU: 5 to 8 seconds per claim on three CPU cores. It has not been tried on
+  linux/amd64. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 - There is one owner and no user accounts. No security review has been done.
 
 ## Roadmap
@@ -196,7 +197,7 @@ the resulting panel. Clicking the real context menu and opening the side panel s
 1. Have two people review the labels, then publish agreement and corrected results.
 2. Collect claims written by people, to replace the easy development split.
 3. Refit the confidence on that data.
-4. Build and test the container.
+4. Make checking faster without a GPU.
 
 ## Credits and licence
 
